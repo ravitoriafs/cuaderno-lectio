@@ -77,19 +77,18 @@ h2.parte::before,h2.parte::after{content:"❦";font-size:.8em;margin:0 .7em;colo
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0}
 .chip{min-height:40px;padding:2px 14px;border:1px solid var(--rule);border-radius:999px;background:transparent;font:600 .85rem 'Cormorant SC',serif;letter-spacing:.06em}
 .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--folio)}
-.fr{position:relative;padding:.45rem 0 .5rem 2rem;border-bottom:1px dotted var(--rule)}
-.vn{position:absolute;left:0;top:.6rem;border:0;background:none;padding:0 .1em;font:600 .72rem 'EB Garamond',serif;color:var(--red);min-width:1.6rem;min-height:1.6rem;text-align:left}
-.lc{font-size:1.1em;line-height:1.5}
-.ln{font-size:.85em;line-height:1.4;margin-top:.15rem;display:none}
-.ln .tg{display:inline-block;min-width:2.8em;font:600 .75em 'Cormorant SC',serif;letter-spacing:.06em;color:var(--mute)}
+.vers{margin-top:.4rem}
+.ver{display:none;margin:.7rem 0 0;padding-top:.5rem;border-top:1px dotted var(--rule)}
+.ver h4{margin:0 0 .25rem;font:600 .9rem 'Cormorant SC',serif;letter-spacing:.12em;color:var(--mute)}
+.ver p{margin:0;line-height:1.55;text-align:justify}
+.vn{border:0;background:none;padding:0 .15em 0 .1em;font:600 .68em 'EB Garamond',serif;color:var(--red);vertical-align:super;line-height:1;min-width:1.4em;min-height:1.4em;cursor:pointer}
 .jun{font-style:italic;color:var(--blue)}.str{color:var(--mute)}.lat{color:var(--red)}.gri{font-family:'Gentium Book Plus','EB Garamond',serif}
-#ev.m-jun .jun,#ev.m-str .str,#ev.m-lat .lat,#ev.m-gri .gri{display:block}
+.ver.jun h4,.ver.lat h4{font-style:normal}
+#ev.m-jun .ver.jun,#ev.m-str .ver.str,#ev.m-lat .ver.lat,#ev.m-gri .ver.gri{display:block}
 .w{cursor:pointer;border-radius:2px}.w:hover{text-decoration:underline}.w.activa{background:var(--hl);color:var(--red)}
+.eti{margin-top:.5rem}
 .ayuda{font-size:.82rem;font-style:italic;color:var(--mute);margin:.2rem 0 .6rem}
-.orig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-@media(max-width:700px){.orig{grid-template-columns:minmax(0,1fr)}}
-.orig h4,.par h4{margin:.4rem 0;font:600 .95rem 'Cormorant SC',serif;letter-spacing:.12em;color:var(--mute)}
-.orig p{text-align:justify;margin:0}
+.par h4{margin:.4rem 0;font:600 .95rem 'Cormorant SC',serif;letter-spacing:.12em;color:var(--mute)}
 sup.n{color:var(--red);font-size:.62em;margin-right:2px}
 details.par summary{cursor:pointer;font:600 1.1rem 'Cormorant SC',serif;letter-spacing:.1em;color:var(--red);min-height:44px;display:flex;align-items:center;gap:.6em}
 details.par summary span{font:italic 400 .9rem 'EB Garamond',serif;letter-spacing:0;color:var(--mute)}
@@ -296,32 +295,25 @@ function render() {
   $('fecha').textContent = D.fecha;
   $('citas').innerHTML = D.citas.map(c => `<span>${esc(c)}</span>`).join('');
   const chips = [['m-jun', 'Jünemann'], ['m-str', 'Straubinger'], ['m-lat', 'Latín'], ['m-gri', 'Griego']].map(([id, n]) => `<button class="chip" data-vis="${id}" aria-pressed="${!!vis[id]}">${n}</button>`).join('');
-  let ev = '';
+  // leccionario seguido, arriba; las otras versiones, también seguidas, debajo
+  const NV = { jun: 'Jünemann', str: 'Straubinger', lat: 'Latín · Nova Vulgata', gri: 'Griego · SBL' };
+  const vn = v => `<button class="vn" data-v="${esc(v)}" aria-label="Comparar el versículo ${esc(v)}">${esc(v)}</button>`;
+  const bloque = (k, partes) => `<div class="ver ${k}"${k === 'lat' ? ' lang="la"' : k === 'gri' ? ' lang="grc"' : ''}><h4>${NV[k]}</h4><p>${partes.map(([v, t]) => vn(v) + t).join(' ')}</p></div>`;
+  let lec, vers;
   if (D.ver === 'frases') {
-    const palabras = (arr, lang, v, [a, b]) => arr.slice(a, b + 1).map((w, i) => `<span class="w" tabindex="0" role="button" data-l="${lang}" data-v="${v}" data-k="${a + i}">${esc(w.w)}</span>`).join(' ');
-    let antes = 0;
-    ev = D.frases.map((f, i) => { const nuevo = f.v !== antes; antes = f.v;
-      return `<div class="fr">${nuevo ? `<button class="vn" data-v="${f.v}" aria-label="Comparar el versículo ${f.v}">${f.v}</button>` : ''}<div class="lc lectx" data-lect="ev${i}">${esc(f.lec)}</div>
-      <div class="ln jun"><span class="tg">Jün</span> ${esc(f.jun)}</div><div class="ln str"><span class="tg">Str</span> ${esc(f.str)}</div>
-      <div class="ln lat" lang="la"><span class="tg">Lat</span> ${palabras(D.latin[f.v], 'la', f.v, f.la)}</div>
-      <div class="ln gri" lang="grc"><span class="tg">Gr</span> ${palabras(D.griego[f.v], 'gr', f.v, f.gr)}</div></div>`; }).join('');
-    ev = `<p class="ayuda">Arriba de cada frase, el leccionario. Elegí qué versiones ver debajo; tocá el número para comparar el versículo y una palabra latina o griega para su análisis.</p>` + ev;
+    const vs = [...new Set(D.frases.map(f => f.v))];
+    const junto = (v, k) => esc(D.frases.filter(f => f.v === v).map(f => f[k]).join(' '));
+    const palabras = (lang, v) => ((lang === 'la' ? D.latin : D.griego)[v] || []).map((w, k) => `<span class="w" tabindex="0" role="button" data-l="${lang}" data-v="${esc(v)}" data-k="${k}">${esc(w.w)}</span>`).join(' ');
+    lec = `<p>${esc(D.frases.map(f => f.lec).join(' '))}</p>`;
+    vers = bloque('jun', vs.map(v => [v, junto(v, 'jun')])) + bloque('str', vs.map(v => [v, junto(v, 'str')])) + bloque('lat', vs.map(v => [v, palabras('la', v)])) + bloque('gri', vs.map(v => [v, palabras('gr', v)]));
   } else {
-    const por = k => Object.fromEntries((D[k] || []).map(x => [x.v, x.t]));
-    const J = por('jun'), St = por('str'), La = por('latv'), Gr = por('griv');
-    ev = `<div class="txt lectx" data-lect="evlec">${D.lec.map(p => `<p>${esc(p)}</p>`).join('')}</div><p class="ayuda">Debajo, versículo por versículo, las otras versiones que elijas.</p>` +
-      Object.keys(J).map(v => `<div class="fr"><button class="vn" data-v="${v}" aria-label="Comparar el versículo ${v}">${v}</button><div class="ln jun"><span class="tg">Jün</span> ${esc(J[v])}</div><div class="ln str"><span class="tg">Str</span> ${esc(St[v] || '')}</div><div class="ln lat" lang="la"><span class="tg">Lat</span> ${esc(La[v] || '')}</div><div class="ln gri" lang="grc"><span class="tg">Gr</span> ${esc(Gr[v] || '')}</div></div>`).join('');
+    lec = D.lec.map(p => `<p>${esc(p)}</p>`).join('');
+    const de = k => (D[k] || []).map(x => [x.v, esc(x.t)]);
+    vers = bloque('jun', de('jun')) + bloque('str', de('str')) + bloque('lat', de('latv')) + bloque('gri', de('griv'));
   }
+  const ev = `<div class="txt lectx" data-lect="evlec">${lec}</div><p class="ayuda">Tocá una versión para verla debajo del leccionario, el número de un versículo para compararlo${D.ver === 'frases' ? ' y una palabra latina o griega para su análisis' : ''}.</p><div class="vers">${vers}</div>`;
   let html = `<section class="lect" id="ev" data-ancla="ev"><h3>✠ Evangelio <span>${esc(D.cita)}</span></h3><div class="chips">${chips}</div>${ev}<button class="volver" data-vuelve="ev" hidden>Volver al texto original</button></section>`;
   html += D.lecturas.map(lecturaHTML).join('');
-  // lenguas originales
-  if (D.ver === 'frases') {
-    const unir = (obj, lang) => Object.keys(obj).sort((a, b) => a - b).map(v => `<sup class="n">${esc(v)}</sup>` + obj[v].map((w, k) => `<span class="w" tabindex="0" role="button" data-l="${lang}" data-v="${esc(v)}" data-k="${k}">${esc(w.w)}</span>`).join(' ')).join(' ');
-    html += `<section class="lect" data-ancla="orig"><h3>Para consulta <span>lenguas originales</span></h3><div class="orig"><div><h4>Latín · Nova Vulgata</h4><p lang="la">${unir(D.latin, 'la')}</p></div><div><h4>Griego · SBL</h4><p lang="grc" class="gri">${unir(D.griego, 'gr')}</p></div></div></section>`;
-  } else {
-    const unir = arr => arr.map(x => `<sup class="n">${x.v}</sup>${esc(x.t)}`).join(' ');
-    html += `<section class="lect" data-ancla="orig"><h3>Para consulta <span>lenguas originales</span></h3><div class="orig"><div><h4>Latín · Nova Vulgata</h4><p lang="la">${unir(D.latv)}</p></div><div><h4>Griego · SBL</h4><p lang="grc" class="gri">${unir(D.griv)}</p></div></div></section>`;
-  }
   if (D.paralelos) {
     html += `<details class="par lect" data-ancla="par"><summary>${esc(D.paralelos.tit)} <span>${esc(D.paralelos.fuente)}</span></summary><div class="cols">${D.paralelos.items.map(it => `<div class="it"><h4>${esc(it.tit)} <i>${esc(it.cita)}</i></h4><p>${it.versos.map(x => `<sup class="n">${x.v}</sup>${esc(x.t)}`).join(' ')}</p></div>`).join('')}</div></details>`;
   }
@@ -355,7 +347,7 @@ function fichaPalabra(el) {
   abrir(`<div class="pal" lang="${la ? 'la' : 'grc'}" style="${la ? '' : GR}">${esc(w.w.replace(/[.,;:·“”"()]+/g, ''))}</div>
     <div class="lem">de <span style="${la ? '' : GR}">${esc(w.l)}</span> · ${esc(D.abrev)},${esc(el.dataset.v)}</div>
     <div class="cat">${esc(w.c)}</div>${w.a.length ? `<div class="tags">${w.a.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
-    <div><b class="sc" style="color:var(--blue)">Significado</b><br>${esc(w.g)}</div>${w.n ? `<p class="ntf">${esc(w.n)}</p>` : ''}`, el);
+    <div><b class="sc" style="color:var(--blue)">Significado</b><br>${esc(w.g)}</div>${w.e ? `<div class="eti"><b class="sc" style="color:var(--blue)">Etimología</b><br>${esc(w.e)}${la ? '' : ' <i>(según Strong)</i>'}${w.er ? ' <i>(conviene revisar)</i>' : ''}</div>` : ''}${w.n ? `<p class="ntf">${esc(w.n)}</p>` : ''}`, el);
 }
 function fichaVerso(el) {
   const v = el.dataset.v; cerrarFicha(); ancla = el;
