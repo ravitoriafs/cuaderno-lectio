@@ -220,7 +220,7 @@ footer.fuentes{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8
 </div>
 
 <div id="ficha" role="dialog" aria-label="Ficha" hidden></div>
-<div id="menuCopias" role="menu" hidden><button role="menuitem" id="traer">Traer una copia de mis notas</button><button role="menuitem" id="llevar">Guardar una copia de mis notas</button><p>Las copias son archivos tuyos: quedan en tu aparato y no se suben a ningún lado.</p></div>
+<div id="menuCopias" role="menu" hidden><button role="menuitem" id="traer">Traer una copia de mis notas</button><button role="menuitem" id="llevar">Guardar una copia de mis notas</button><button role="menuitem" id="borrarTodo" style="color:var(--red)">Borrar este cuaderno de este aparato</button><p>Las copias son archivos tuyos: quedan en tu aparato y no se suben a ningún lado.</p></div>
 <div id="aviso" role="status" hidden><span></span><button>Deshacer</button></div>
 
 <script>
@@ -772,6 +772,23 @@ $('llevar').onclick = async () => {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   aviso('Si no se descargó, abrí la app instalada y probá desde ahí.');
+};
+
+
+/* ---------- borrar este cuaderno de este aparato (solo lo suyo) ---------- */
+let borrarListo = 0;
+$('borrarTodo').onclick = async e => {
+  e.stopPropagation();
+  const b = $('borrarTodo');
+  if (Date.now() - borrarListo > 6000) { borrarListo = Date.now(); b.textContent = 'Tocá otra vez para borrar tus notas de este aparato'; return; }
+  clearTimeout(timer); timer = null;
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith('cuaderno-app-') || k.startsWith('cuaderno-app:')) localStorage.removeItem(k); } catch (x) {}
+  try { if ('caches' in self) for (const k of await caches.keys()) if (k.startsWith('cuaderno-lectio-')) await caches.delete(k); } catch (x) {}
+  try { const r = await navigator.serviceWorker?.getRegistrations?.(); for (const g of r || []) if (/\/cuaderno-lectio\/$/.test(g.scope)) await g.unregister(); } catch (x) {}
+  S = { campos: {}, lect: {}, notas: [], trazos: [] }; ponerTextos(); dibujarTodo();
+  menuC.hidden = true; b.textContent = 'Borrar este cuaderno de este aparato'; borrarListo = 0;
+  estado(docRef ? 'Borrado de este aparato; tu cuenta sigue igual' : 'Borrado de este aparato');
+  aviso('Listo: borré tus notas del cuaderno de este aparato. Las otras apps no se tocaron.');
 };
 
 /* ---------- arrancar ---------- */
