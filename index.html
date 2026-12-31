@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cuaderno de Lectio</title>
-<meta name="claude:search" content="Cuaderno de lectio divina para los domingos, hecho app: las lecturas al centro como en un manuscrito glosado, con Jünemann, Straubinger, latín y griego, y alrededor las hojas para el trabajo del texto, palabras clave, síntesis, notas al margen, comentarios, otros textos de la Escritura y los pasos lectio, meditatio, oratio, contemplatio y actio. Se puede escribir en cualquier lugar de la página tocándola, dibujar o subrayar con lápiz y resaltador, y todo queda guardado. Pergamino, letra de libro y rojo de rúbrica; el ícono reúne los cuatro evangelistas.">
+<meta name="claude:search" content="Cuaderno de lectio divina para los domingos, hecho app: las lecturas al centro como en un manuscrito glosado, con Jünemann, Straubinger, latín y griego, y a los costados dos hojas fijas, Estudio y Oración, para el trabajo del texto, palabras clave, síntesis, notas al margen, comentarios, otros textos de la Escritura y los pasos lectio, meditatio, oratio, contemplatio y actio. El Evangelio va renglón por renglón con las otras versiones debajo. Se puede escribir en cualquier lugar de la página tocándola, dibujar o subrayar con lápiz y resaltador, y todo queda guardado. Pergamino, letra de libro y rojo de rúbrica; el ícono reúne los cuatro evangelistas.">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -50,7 +50,7 @@ header{position:sticky;top:0;z-index:30;background:var(--folio);border-bottom:3p
 #ayuda{padding:4px 14px 6px;font-size:.78rem;font-style:italic;color:var(--mute);border-top:1px dotted var(--rule)}
 
 /* hoja */
-#hoja{position:relative;max-width:1500px;margin:18px auto 80px;background:var(--folio);border:1px solid var(--rule);box-shadow:0 18px 40px -26px rgba(60,40,10,.5);padding:2.2rem clamp(.9rem,3vw,2.6rem) 4rem}
+#hoja{position:relative;max-width:1900px;margin:18px auto 80px;background:var(--folio);border:1px solid var(--rule);box-shadow:0 18px 40px -26px rgba(60,40,10,.5);padding:2.2rem clamp(.9rem,3vw,2.6rem) 4rem}
 #hoja::before{content:"";position:absolute;inset:10px;border:1px solid var(--red);outline:1px solid var(--red);outline-offset:4px;opacity:.45;pointer-events:none}
 .portada{text-align:center;padding-bottom:1.2rem;border-bottom:1px solid var(--rule);margin-bottom:1.6rem}
 .portada .tiempo{font:600 .9rem 'Cormorant SC',serif;letter-spacing:.26em;color:var(--red)}
@@ -62,9 +62,66 @@ header{position:sticky;top:0;z-index:30;background:var(--folio);border-bottom:3p
 h2.parte{margin:2.4rem 0 1rem;text-align:center;font:600 1.5rem 'Cormorant SC',serif;letter-spacing:.2em;color:var(--red)}
 h2.parte::before,h2.parte::after{content:"❦";font-size:.8em;margin:0 .7em;color:var(--gold)}
 
-.glosa{display:grid;grid-template-columns:minmax(14rem,1fr) minmax(0,2.4fr) minmax(14rem,1fr);gap:28px;align-items:start}
-.glosa>.mg{display:flex;flex-direction:column;gap:24px;position:sticky;top:140px}
-@media(max-width:1100px){.glosa{grid-template-columns:minmax(0,1fr)}.glosa>.mg{position:static}.glosa>.mg.izq{order:2}.glosa>.mg.der{order:3}}
+.glosa{display:grid;grid-template-columns:minmax(19rem,1.25fr) minmax(0,1.9fr) minmax(23rem,1.55fr);gap:24px;align-items:start}
+.glosa.sinIzq{grid-template-columns:0 minmax(0,2.2fr) minmax(23rem,1.55fr)}.glosa.sinDer{grid-template-columns:minmax(19rem,1.25fr) minmax(0,2.4fr) 0}.glosa.sinIzq.sinDer{grid-template-columns:0 minmax(0,1fr) 0}
+.glosa.sinIzq>.izq,.glosa.sinDer>.der{display:none}
+.centro{grid-column:2;grid-row:1}.glosa>.izq{grid-column:1;grid-row:1}.glosa>.der{grid-column:3;grid-row:1}
+.glosa>.mg{display:flex;flex-direction:column;gap:20px;position:sticky;top:var(--arriba,150px);max-height:calc(100vh - var(--arriba,150px) - 14px);overflow:auto;overscroll-behavior:contain;background:var(--hoja);border:1px solid var(--rule);padding:1rem 1rem 1.4rem}
+.mg .tit{margin:0;font:700 1.15rem 'Cormorant SC',serif;letter-spacing:.12em;color:var(--red);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:4px}
+.mg .tit small{font:italic 400 .85rem 'EB Garamond',serif;letter-spacing:0;color:var(--mute)}
+.cerrar{display:none;border:0;background:none;font-size:1.4rem;min-width:44px;min-height:44px}
+.hb{min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:22px;background:var(--hoja);font:600 .85rem 'Cormorant SC',serif;letter-spacing:.06em}
+.hb[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--folio)}
+@media(max-width:1100px){.glosa,.glosa.sinIzq,.glosa.sinDer,.glosa.sinIzq.sinDer{grid-template-columns:minmax(0,1fr)}.centro{grid-column:1}
+ .glosa>.mg{position:fixed;top:0;bottom:0;max-height:none;width:min(92vw,440px);z-index:35;box-shadow:0 0 40px rgba(0,0,0,.35);transition:transform .25s;display:flex!important}
+ .glosa>.izq{left:0;transform:translateX(-105%)}.glosa>.der{right:0;transform:translateX(105%)}.glosa>.mg.abierta{transform:none}.cerrar{display:inline-flex;align-items:center;justify-content:center}}
+/* Evangelio renglón por renglón */
+.frases{margin-top:.6rem}
+.fr{position:relative;padding:0 0 .45rem 1.6rem}
+.fr .vn{position:absolute;left:0;top:.35rem;vertical-align:baseline;font-size:.72rem}
+.fr .lc{font-size:1.1em;line-height:1.45}
+.fr .ln{display:none;font-size:.8em;line-height:1.35;margin:.05rem 0 0}
+.fr .ln .tg{display:inline-block;min-width:2.4em;font:600 .78em 'Cormorant SC',serif;letter-spacing:.06em;color:var(--mute);font-style:normal}
+#ev .frases{font-size:1.1em;line-height:1.7;text-align:justify;hyphens:auto}
+#ev .frases .vn{font-size:.62em;vertical-align:super;line-height:1;min-height:0;padding:0 .1em}
+#ev .lc{cursor:pointer;border-radius:3px}#ev .lc:hover{background:var(--hl)}#ev .lc.abierta{color:var(--red)}
+#ev .tr{display:none;font-size:.78em;line-height:1.4;text-align:left;margin:.15rem 0 .5rem 1rem;padding:.3rem .6rem;border-left:2px solid var(--gold);background:var(--hoja)}
+#ev .tr.abierta,#ev.todos .tr{display:block}
+#ev .tr .ln{display:none;margin:0}
+#ev.m-jun .tr .ln.jun,#ev.m-str .tr .ln.str,#ev.m-lat .tr .ln.lat,#ev.m-gri .tr .ln.gri{display:block}
+/* cabecera del Evangelio siempre visible */
+#ev .evcab{position:sticky;top:var(--arriba,150px);z-index:4;background:var(--folio);padding:.3rem 0 .2rem;border-bottom:1px solid var(--rule)}
+#ev .evcab h3{cursor:pointer;margin:0 0 .3rem;font:600 1.25rem 'Cormorant SC',serif;letter-spacing:.1em;color:var(--red);border-bottom:1px solid var(--red);padding-bottom:4px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}#ev .evcab h3 span{font:italic 400 1rem 'EB Garamond',serif;letter-spacing:0;color:var(--mute)}#ev .evcab .chips{margin:.3rem 0}
+#ev .tr .tg{display:inline-block;min-width:2.6em;font:600 .82em 'Cormorant SC',serif;letter-spacing:.06em;color:var(--mute);font-style:normal}#ev .evcab h3::before{content:'▾ ';font-size:.8em}#ev.cerrado .evcab h3::before{content:'▸ '}
+#ev.cerrado .frases,#ev.cerrado>.ayuda,#ev.cerrado .txt,#ev.cerrado .vers{display:none}
+.chip.todo{border-style:dashed}
+details.plegable{margin:0 0 1rem}details.plegable>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center}details.plegable>summary::-webkit-details-marker{display:none}
+details.plegable>summary h3{flex:1;margin:0;font:600 1.25rem 'Cormorant SC',serif;letter-spacing:.1em;color:var(--red);border-bottom:1px solid var(--red);padding-bottom:4px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+details.plegable>summary h3 span{font:italic 400 1rem 'EB Garamond',serif;letter-spacing:0;color:var(--mute)}
+details.plegable>summary h3::before{content:'▸';margin-right:.4rem;font-size:.8em}details.plegable[open]>summary h3::before{content:'▾'}
+details.viejos{border-top:1px dotted var(--rule);padding-top:.4rem}details.viejos>summary{cursor:pointer;min-height:44px;font:600 .95rem 'Cormorant SC',serif;letter-spacing:.06em;color:var(--mute)}details.viejos>summary small{font:italic 400 .8rem 'EB Garamond',serif;letter-spacing:0;display:block}
+details.viejos .campo{margin-top:.8rem}
+#ev .lc.resalta{background:var(--hl)}
+/* Mis lectios */
+.previas{padding:.5rem .7rem;border:1px solid var(--gold);background:var(--folio)}
+.previas summary{cursor:pointer;min-height:40px;display:flex;align-items:center}.previas b{display:inline;font:600 1rem 'Cormorant SC',serif;letter-spacing:.06em;color:var(--red)}
+.previas button,.lista button{display:block;width:100%;text-align:left;border:0;border-bottom:1px dotted var(--rule);background:none;padding:.4rem 0;min-height:44px;font-size:.95rem;line-height:1.3}
+.previas button:hover,.lista button:hover{color:var(--red)}
+.previas small,.lista small{display:block;color:var(--mute);font-style:italic;font-size:.8rem}
+#capaL{position:fixed;inset:0;z-index:50;background:rgba(30,20,8,.45);display:flex;justify-content:center;padding:3vh 12px}
+.hojaL{background:var(--folio);border:1px solid var(--gold);width:min(48rem,100%);max-height:94vh;overflow:auto;padding:1.4rem clamp(1rem,4vw,2.6rem) 2rem;position:relative}
+.hojaL h2{margin:0 2.5rem .2rem 0;font:600 1.6rem/1.15 'EB Garamond',serif;color:var(--red)}
+.hojaL .xl{position:absolute;top:6px;right:6px;border:0;background:none;font-size:1.5rem;min-width:44px;min-height:44px}
+.hojaL .meta{color:var(--mute);font-style:italic;margin:0 0 1rem}
+.hojaL .volverL{border:1px solid var(--rule);background:var(--hoja);border-radius:4px;min-height:44px;padding:0 14px;margin:0 0 1rem}
+.hojaL input{width:100%;min-height:44px;font:16px 'EB Garamond',serif;padding:4px 10px;border:1px solid var(--rule);background:var(--hoja);color:var(--ink);margin:0 0 1rem}
+.hojaL h3{margin:1.2rem 0 .2rem;font:600 1.05rem 'Cormorant SC',serif;letter-spacing:.1em;color:var(--blue)}
+.avisoPrev{margin:-.6rem auto 1.4rem;max-width:46rem;border:1px solid var(--gold);background:var(--hoja);border-radius:6px;padding:.6rem 1rem;text-align:center}
+.avisoPrev p{margin:0 0 .3rem;font-style:italic;color:var(--mute)}
+.avisoPrev p b{font-style:normal;color:var(--red)}
+.avisoPrev button{border:1px solid var(--rule);background:var(--folio);border-radius:22px;min-height:44px;padding:0 14px;margin:3px;font-size:.92rem}
+.avisoPrev button:hover{border-color:var(--red);color:var(--red)}
+.textoL{white-space:pre-wrap;font-size:1.05rem;line-height:1.6}
 
 .lect{margin:0 0 2rem;position:relative}
 .lect>h3{margin:0 0 .1rem;font:600 1.25rem 'Cormorant SC',serif;letter-spacing:.1em;color:var(--red);border-bottom:1px solid var(--red);padding-bottom:4px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -102,9 +159,8 @@ details.par summary span{font:italic 400 .9rem 'EB Garamond',serif;letter-spacin
 .campo>label{display:block;font:600 1.05rem 'Cormorant SC',serif;letter-spacing:.1em;color:var(--red)}
 .campo>label span{font:italic 400 .9rem 'EB Garamond',serif;letter-spacing:0;color:var(--mute)}
 .campo .guia{display:block;font-style:italic;color:var(--mute);font-size:.82rem;line-height:1.35;margin:.1rem 0 .3rem}
-.ed{min-height:calc(var(--r,4)*1.9rem);padding:.05rem .4rem;font:400 .98rem/1.9rem 'EB Garamond',serif;color:var(--ink);white-space:pre-wrap;overflow-wrap:break-word;outline:none;border-left:2px solid var(--rule);
- background:repeating-linear-gradient(to bottom,transparent 0 calc(1.9rem - 1px),var(--linea) calc(1.9rem - 1px) 1.9rem) local;caret-color:var(--red)}
-.ed:focus{border-left-color:var(--gold)}
+.ed{min-height:calc(var(--r,4)*1.6rem);padding:.4rem .6rem;font:400 .98rem/1.6 'EB Garamond',serif;color:var(--ink);white-space:pre-wrap;overflow-wrap:break-word;outline:none;border:1px solid var(--rule);border-radius:4px;background:var(--folio);caret-color:var(--red)}
+.ed:focus{border-color:var(--gold)}
 .ed:empty::before{content:attr(data-ph);color:var(--mute);opacity:.6;font-style:italic}
 .caja{background:var(--hoja);border:1px solid var(--rule);padding:1.1rem 1.2rem}
 .mi{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(16rem,1fr);gap:32px;align-items:start}
@@ -160,6 +216,9 @@ footer.fuentes{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8
  <div class="f1">
   <span class="marca"><img src="icono-192.png" alt="">Cuaderno de Lectio</span>
   <select id="domingo" aria-label="Domingo"></select>
+  <button class="hb" id="verArch">Mis lectios</button>
+  <button class="hb" id="verIzq" aria-pressed="true">Estudio</button>
+  <button class="hb" id="verDer" aria-pressed="true">Oración</button>
   <span id="estado">Cargando…</span>
   <button id="instalar" hidden>Instalar como app</button>
   <button class="b" id="copias" aria-haspopup="true" aria-expanded="false" title="Copias de tus notas" aria-label="Copias de tus notas">⋯</button>
@@ -198,18 +257,12 @@ footer.fuentes{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8
   <div class="fecha" id="fecha"></div>
   <div class="citas" id="citas"></div>
  </div>
+ <div id="avisoPrev" class="avisoPrev" role="status" hidden></div>
 
- <h2 class="parte">Las lecturas</h2>
- <div class="glosa">
-  <div class="mg izq" id="mgIzq"></div>
-  <div id="lecturas"></div>
-  <div class="mg der" id="mgDer"></div>
- </div>
-
- <h2 class="parte">Mi lectio</h2>
- <div class="mi">
-  <div id="miMain"></div>
-  <div id="miLado"></div>
+ <div class="glosa" id="glosa">
+  <aside class="mg izq" id="mgIzq" aria-label="Estudio del texto"></aside>
+  <div class="centro"><h2 class="parte">Las lecturas</h2><div id="lecturas"></div></div>
+  <aside class="mg der" id="mgDer" aria-label="Oración"></aside>
  </div>
 
  <footer class="fuentes"><b class="sc">Fuentes.</b> Leccionario de la Conferencia Episcopal Española. Jünemann y Straubinger con los cortes por frase de LECTIO. Latín: Nova Vulgata. Griego: SBL Greek New Testament (CC BY 4.0), con la morfología de MorphGNT (CC BY-SA). Textos paralelos: Torres Amat. El análisis del latín y las notas breves se prepararon para este cuaderno: conviene revisarlos.</footer>
@@ -219,7 +272,8 @@ footer.fuentes{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8
 </div>
 
 <div id="ficha" role="dialog" aria-label="Ficha" hidden></div>
-<div id="menuCopias" role="menu" hidden><button role="menuitem" id="traer">Traer una copia de mis notas</button><button role="menuitem" id="llevar">Guardar una copia de mis notas</button><button role="menuitem" id="borrarTodo" style="color:var(--red)">Borrar este cuaderno de este aparato</button><p>Las copias son archivos tuyos: quedan en tu aparato y no se suben a ningún lado.</p></div>
+<div id="capaL" role="dialog" aria-modal="true" aria-label="Mis lectios" hidden><div class="hojaL" id="hojaL"></div></div>
+<div id="menuCopias" role="menu" hidden><button role="menuitem" id="traer">Traer una copia de mis notas</button><button role="menuitem" id="llevar">Guardar una copia de mis notas</button><button role="menuitem" id="borrarTodo" style="color:var(--red)">Borrar este cuaderno de este aparato</button><p>Sirve para pasar tus notas entre la app de Claude y el archivo sin internet: guardá una copia en uno y traela en el otro. Las copias quedan en tu aparato.</p></div>
 <div id="aviso" role="status" hidden><span></span><button>Deshacer</button></div>
 
 <script>
@@ -265,10 +319,15 @@ const PASOS = [['lectio', 'Lectio', '¿qué dice el texto?', '¿Qué dice el tex
   ['contemplatio', 'Contemplatio', '', 'Permanecer en silencio ante Él. Anotá la palabra o la imagen que queda.', 4],
   ['actio', 'Actio', 'líneas de aplicación', '¿A qué conversión concreta me invita?', 5]];
 const campo = ([id, et, guia, n], sub) => `<div class="campo" data-ancla="c-${id}"><label for="c-${id}">${esc(et)}${sub ? ` <span>· ${esc(sub)}</span>` : ''}</label>${guia ? `<span class="guia">${esc(guia)}</span>` : ''}<div class="ed" id="c-${id}" data-campo="${id}" role="textbox" aria-multiline="true" aria-label="${esc(et)}" style="--r:${n}" data-ph="Escribí aquí…"></div></div>`;
-$('mgIzq').innerHTML = MARGEN_IZQ.map(c => campo(c)).join('');
-$('mgDer').innerHTML = MARGEN_DER.map(c => campo(c)).join('');
-$('miMain').innerHTML = `<section class="caja" style="display:flex;flex-direction:column;gap:18px">${TRABAJO.map(c => campo(c)).join('')}<div class="claves">${CLAVES.map(c => campo(c)).join('')}</div>${SINTESIS.map(c => campo(c)).join('')}</section>`;
-$('miLado').innerHTML = `<p class="ld">Lectio divina</p>` + PASOS.map(([id, et, sub, guia, n]) => id === 'actio' ? `<div class="ac">${campo([id, et, guia, n], sub)}</div>` : campo([id, et, guia, n], sub)).join('');
+const PARALELOS = [['otros', 'Textos paralelos y comentarios', '', 22]];
+const COMENT = [['comentarios', 'Comentarios', 'Contexto, notas, Catecismo.', 10]];
+const PADRES = [['padres', 'Padres de la Iglesia', 'Lo que dicen los Padres sobre este texto.', 10]];
+const MITEXTO = [['mitexto', 'Mi texto', '', 30]];
+$('mgIzq').innerHTML = `<p class="tit">Estudio <button class="cerrar" data-cierra="mgIzq" aria-label="Cerrar">×</button></p><div id="previas" class="previas" hidden></div>`
+  + PARALELOS.map(c => campo(c)).join('')
+  + `<details class="viejos"><summary>Otras hojas <small>comentarios, Padres, trabajo del texto, palabras clave, síntesis, notas</small></summary>` + COMENT.map(c => campo(c)).join('') + PADRES.map(c => campo(c)).join('') + TRABAJO.map(c => campo(c)).join('') + CLAVES.map(c => campo(c)).join('') + SINTESIS.map(c => campo(c)).join('') + campo(MARGEN_IZQ[0]) + `</details>`;
+$('mgDer').innerHTML = `<p class="tit">Oración <button class="cerrar" data-cierra="mgDer" aria-label="Cerrar">×</button></p>` + MITEXTO.map(c => campo(c)).join('')
+  + `<details class="viejos"><summary>Pasos de la lectio <small>si preferís escribir por partes</small></summary>` + PASOS.map(([id, et, sub, guia, n]) => campo([id, et, guia, n], sub)).join('') + `</details>`;
 const eds = () => [...document.querySelectorAll('.ed[data-campo]')];
 
 /* ---------- iniciales y lecturas ---------- */
@@ -277,7 +336,7 @@ function ini(letra) {
   const id = 'g' + (nIni++);
   return `<svg viewBox="0 0 100 100" aria-hidden="true" style="float:left;width:3.3em;height:3.3em;margin:.25rem .55rem 0 0" contenteditable="false"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d77d"/><stop offset=".5" stop-color="#c9982f"/><stop offset="1" stop-color="#8f6a1c"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" fill="url(#${id})"/><rect x="8" y="8" width="84" height="84" fill="#8b1e1e"/><g fill="none" stroke="#f6ead0" stroke-width="1.4" opacity=".7"><path d="M14 86c10-14 2-26 14-34s22 4 30-6M86 14c-10 14-2 26-14 34s-22-4-30 6"/></g><text x="50" y="76" text-anchor="middle" font-family="Cormorant SC,EB Garamond,serif" font-weight="700" font-size="72" fill="url(#${id})">${esc(letra)}</text></svg>`;
 }
-const vis = Object.assign({ 'm-jun': true, 'm-str': false, 'm-lat': false, 'm-gri': false }, LS('cuaderno-app:vis') || {});
+const vis = Object.assign({ 'm-jun': true, 'm-str': true, 'm-lat': true, 'm-gri': true, todos: false }, LS('cuaderno-app:vis2') || {});
 
 function lecturaHTML(l, i) {
   let cuerpo;
@@ -285,7 +344,7 @@ function lecturaHTML(l, i) {
   else if (l.verso) { const out = []; let p = 0; for (const n of l.grupos) { out.push(l.texto.slice(p, p + n)); p += n; } cuerpo = '<div class="verso">' + out.map(e => `<p>${e.map(esc).join('<br>')}</p>`).join('') + '</div>'; }
   else cuerpo = l.texto.map(x => `<p>${esc(x)}</p>`).join('');
   const clave = 'l' + i;
-  return `<section class="lect" data-ancla="${clave}"><h3>${esc(l.tipo)} <span>${esc(l.cita)}</span></h3><div class="txt lectx" data-lect="${clave}">${cuerpo}</div>${l.nota ? `<p class="ayuda">${esc(l.nota)}</p>` : ''}<button class="volver" data-vuelve="${clave}" hidden>Volver al texto original</button></section>`;
+  return `<details class="lect plegable" data-ancla="${clave}"><summary><h3>${esc(l.tipo)} <span>${esc(l.cita)}</span></h3></summary><div class="txt lectx" data-lect="${clave}">${cuerpo}</div>${l.nota ? `<p class="ayuda">${esc(l.nota)}</p>` : ''}<button class="volver" data-vuelve="${clave}" hidden>Volver al texto original</button></details>`;
 }
 const ORIG = {};
 function render() {
@@ -294,26 +353,36 @@ function render() {
   $('titulo').textContent = D.titulo;
   $('fecha').textContent = D.fecha;
   $('citas').innerHTML = D.citas.map(c => `<span>${esc(c)}</span>`).join('');
-  const chips = [['m-jun', 'Jünemann'], ['m-str', 'Straubinger'], ['m-lat', 'Latín'], ['m-gri', 'Griego']].map(([id, n]) => `<button class="chip" data-vis="${id}" aria-pressed="${!!vis[id]}">${n}</button>`).join('');
+  const chips = [['m-jun', 'Jünemann'], ['m-str', 'Straubinger'], ['m-lat', 'Latín'], ['m-gri', 'Griego'], ['todos', 'Abrir todos los renglones']].map(([id, n]) => `<button class="chip${id === 'todos' ? ' todo' : ''}" data-vis="${id}" aria-pressed="${!!vis[id]}">${n}</button>`).join('');
   // leccionario seguido, arriba; las otras versiones, también seguidas, debajo
   const NV = { jun: 'Jünemann', str: 'Straubinger', lat: 'Latín · Nova Vulgata', gri: 'Griego · SBL' };
   const vn = v => `<button class="vn" data-v="${esc(v)}" aria-label="Comparar el versículo ${esc(v)}">${esc(v)}</button>`;
   const bloque = (k, partes) => `<div class="ver ${k}"${k === 'lat' ? ' lang="la"' : k === 'gri' ? ' lang="grc"' : ''}><h4>${NV[k]}</h4><p>${partes.map(([v, t]) => vn(v) + t).join(' ')}</p></div>`;
   let lec, vers;
+  let ev;
   if (D.ver === 'frases') {
-    const vs = [...new Set(D.frases.map(f => f.v))];
-    const junto = (v, k) => esc(D.frases.filter(f => f.v === v).map(f => f[k]).join(' '));
-    const palabras = (lang, v) => ((lang === 'la' ? D.latin : D.griego)[v] || []).map((w, k) => `<span class="w" tabindex="0" role="button" data-l="${lang}" data-v="${esc(v)}" data-k="${k}">${esc(w.w)}</span>`).join(' ');
-    lec = `<p>${esc(D.frases.map(f => f.lec).join(' '))}</p>`;
-    vers = bloque('jun', vs.map(v => [v, junto(v, 'jun')])) + bloque('str', vs.map(v => [v, junto(v, 'str')])) + bloque('lat', vs.map(v => [v, palabras('la', v)])) + bloque('gri', vs.map(v => [v, palabras('gr', v)]));
+    const palabras = (lang, v, r) => { const arr = (lang === 'la' ? D.latin : D.griego)[v] || [], [a, b] = r || [0, arr.length - 1]; return arr.slice(a, b + 1).map((w, k) => `<span class="w" tabindex="0" role="button" data-l="${lang}" data-v="${esc(v)}" data-k="${a + k}">${esc(w.w)}</span>`).join(' '); };
+    let antes = null;
+    ev = `<p class="ayuda">Tocá una frase para ver debajo sus otras versiones; con los botones elegís cuáles. Tocá una palabra latina o griega para su análisis y el número de un versículo para compararlo entero.</p><div class="frases">` + D.frases.map((f, i) => {
+      const nuevo = f.v !== antes; antes = f.v;
+      return (nuevo ? vn(f.v) : '') + `<span class="lc" data-i="${i}" data-v="${esc(f.v)}" role="button" tabindex="0" title="Tocá para ver las otras versiones">${esc(f.lec)}</span> `
+        + `<div class="tr" data-i="${i}">`
+        + (f.jun ? `<div class="ln jun"><span class="tg">Jün</span> ${esc(f.jun)}</div>` : '')
+        + (f.str ? `<div class="ln str"><span class="tg">Str</span> ${esc(f.str)}</div>` : '')
+        + (f.la ? `<div class="ln lat" lang="la"><span class="tg">Lat</span> ${palabras('la', f.v, f.la)}</div>` : '')
+        + (f.gr ? `<div class="ln gri" lang="grc"><span class="tg">Gr</span> ${palabras('gr', f.v, f.gr)}</div>` : '') + '</div>';
+    }).join('') + '</div>';
   } else {
-    lec = D.lec.map(p => `<p>${esc(p)}</p>`).join('');
+    const lec = D.lec.map(p => `<p>${esc(p)}</p>`).join('');
     const de = k => (D[k] || []).map(x => [x.v, esc(x.t)]);
-    vers = bloque('jun', de('jun')) + bloque('str', de('str')) + bloque('lat', de('latv')) + bloque('gri', de('griv'));
+    const hay = ['jun', 'str', 'latv', 'griv'].some(k => (D[k] || []).length);
+    const vers = bloque('jun', de('jun')) + bloque('str', de('str')) + bloque('lat', de('latv')) + bloque('gri', de('griv'));
+    ev = `<div class="txt lectx" data-lect="evlec">${lec}</div>` + (hay ? `<p class="ayuda">Tocá una versión para verla debajo del leccionario.</p><div class="vers">${vers}</div>` : '');
   }
-  const ev = `<div class="txt lectx" data-lect="evlec">${lec}</div><p class="ayuda">Tocá una versión para verla debajo del leccionario, el número de un versículo para compararlo${D.ver === 'frases' ? ' y una palabra latina o griega para su análisis' : ''}.</p><div class="vers">${vers}</div>`;
-  let html = `<section class="lect" id="ev" data-ancla="ev"><h3>✠ Evangelio <span>${esc(D.cita)}</span></h3><div class="chips">${chips}</div>${ev}<button class="volver" data-vuelve="ev" hidden>Volver al texto original</button></section>`;
-  html += D.lecturas.map(lecturaHTML).join('');
+  const conVers = D.ver === 'frases' || ['jun', 'str', 'latv', 'griv'].some(k => (D[k] || []).length);
+  let html = `<section class="lect" id="ev" data-ancla="ev"><div class="evcab"><h3 id="evTit" role="button" tabindex="0" title="Mostrar u ocultar el Evangelio">✠ Evangelio <span>${esc(D.cita)}</span></h3>${conVers ? `<div class="chips">${chips}</div>` : ''}</div>${ev}<button class="volver" data-vuelve="ev" hidden>Volver al texto original</button></section>`;
+  const orden = D.lecturas.map((l, i) => [l, i]).sort((a, b) => (/Salmo/.test(b[0].tipo) ? 1 : 0) - (/Salmo/.test(a[0].tipo) ? 1 : 0));
+  html += orden.map(([l, i]) => lecturaHTML(l, i)).join('');
   if (D.paralelos) {
     html += `<details class="par lect" data-ancla="par"><summary>${esc(D.paralelos.tit)} <span>${esc(D.paralelos.fuente)}</span></summary><div class="cols">${D.paralelos.items.map(it => `<div class="it"><h4>${esc(it.tit)} <i>${esc(it.cita)}</i></h4><p>${it.versos.map(x => `<sup class="n">${x.v}</sup>${esc(x.t)}`).join(' ')}</p></div>`).join('')}</div></details>`;
   }
@@ -325,7 +394,7 @@ function render() {
 }
 function aplicarVis() {
   const ev = $('ev'); if (!ev) return;
-  for (const id of ['m-jun', 'm-str', 'm-lat', 'm-gri']) ev.classList.toggle(id, !!vis[id]);
+  for (const id of ['m-jun', 'm-str', 'm-lat', 'm-gri', 'todos']) ev.classList.toggle(id, !!vis[id]);
   ev.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', !!vis[c.dataset.vis]));
   queueMicrotask(dibujarTodo);
 }
@@ -339,7 +408,7 @@ function abrir(html, el) {
   if (y + h > innerHeight - 12) y = Math.max(70, r.top - h - 8);
   ficha.style.left = x + 'px'; ficha.style.top = y + 'px';
 }
-function cerrarFicha() { ficha.hidden = true; document.querySelectorAll('.activa').forEach(e => e.classList.remove('activa')); ancla = null; }
+function cerrarFicha() { ficha.hidden = true; document.querySelectorAll('.activa,.resalta').forEach(e => e.classList.remove('activa', 'resalta')); ancla = null; }
 const GR = "font-family:'Gentium Book Plus',serif";
 function fichaPalabra(el) {
   const la = el.dataset.l === 'la', w = (la ? D.latin : D.griego)?.[el.dataset.v]?.[el.dataset.k]; if (!w) return;
@@ -351,6 +420,7 @@ function fichaPalabra(el) {
 }
 function fichaVerso(el) {
   const v = el.dataset.v; cerrarFicha(); ancla = el;
+  document.querySelectorAll(`#ev .lc[data-v="${CSS.escape(v)}"]`).forEach(e => e.classList.add('resalta'));
   let filas;
   if (D.ver === 'frases') {
     const fs = D.frases.filter(f => f.v == v), j = k => esc(fs.map(f => f[k]).join(' '));
@@ -368,7 +438,7 @@ let color = LS('cuaderno-app:color') || 'tinta';
 const COLORES = { tinta: ['light-dark(#2a2018,#eee3cc)', '#2a2018', '#eee3cc'], rojo: ['#b3261e', '#b3261e', '#ff8a80'], azul: ['#1f4e9c', '#1f4e9c', '#8fb3ff'], oro: ['#b8892a', '#b8892a', '#e8c25e'], verde: ['#2e7d32', '#2e7d32', '#7fd88a'] };
 const MARCA = { tinta: '#f2d34f', rojo: '#ff8a80', azul: '#7fb2ff', oro: '#f2d34f', verde: '#8ce39a' };
 $('colores').innerHTML = Object.keys(COLORES).map(k => `<button class="b dot" data-color="${k}" aria-label="Color ${k}" aria-pressed="${k === color}" style="--k:${COLORES[k][0]}"><i></i></button>`).join('');
-const AYUDA = { leer: 'Modo lectura: nada se mueve ni se edita.', escribir: 'Tocá cualquier lugar libre de la hoja para escribir ahí una nota. También podés escribir en las hojas rayadas y cambiar o marcar palabras de las lecturas.', lapiz: 'Escribí o dibujá con el lápiz o el dedo encima de cualquier parte. Si usás lápiz, el dedo sigue moviendo la página.', resaltador: 'Pasá el resaltador por encima de lo que quieras marcar.', borrador: 'Pasá el borrador por un trazo para quitarlo.' };
+const AYUDA = { leer: 'Modo lectura: nada se mueve ni se edita.', escribir: 'Tocá cualquier lugar libre de la hoja para escribir ahí una nota. También podés escribir en las hojas de Estudio y Oración y cambiar o marcar palabras de las lecturas.', lapiz: 'Escribí o dibujá con el lápiz o el dedo encima de cualquier parte. Si usás lápiz, el dedo sigue moviendo la página.', resaltador: 'Pasá el resaltador por encima de lo que quieras marcar.', borrador: 'Pasá el borrador por un trazo para quitarlo.' };
 function ponerModo(m) {
   modo = m; LS('cuaderno-app:modo', m);
   document.querySelectorAll('[data-modo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.modo === m));
@@ -587,7 +657,7 @@ function dibujarNotas() {
   }
   hay.forEach(el => el.remove());
 }
-const INTERACTIVO = 'a,button,select,input,summary,.ed,.lectx,.nota,.w,.vn,.chip,#ficha,[contenteditable=true]';
+const INTERACTIVO = 'a,button,select,input,summary,details,.frases,.evcab,.ed,.lectx,.nota,.w,.vn,.chip,#ficha,.previas,.avisoPrev,.mg .tit,[contenteditable=true]';
 hoja.addEventListener('click', e => {
   if (modo !== 'escribir') return;
   if (e.target.closest(INTERACTIVO)) return;
@@ -651,7 +721,10 @@ $('aviso').querySelector('button').onclick = () => { deshacer(); $('aviso').hidd
 /* ---------- clics generales ---------- */
 document.addEventListener('click', e => {
   const ch = e.target.closest('.chip');
-  if (ch) { vis[ch.dataset.vis] = !vis[ch.dataset.vis]; LS('cuaderno-app:vis', vis); aplicarVis(); return; }
+  if (ch) { vis[ch.dataset.vis] = !vis[ch.dataset.vis]; LS('cuaderno-app:vis2', vis); aplicarVis(); return; }
+  const lc = e.target.closest('#ev .lc');
+  if (lc) { const t = document.querySelector(`#ev .tr[data-i="${lc.dataset.i}"]`); const ab = !lc.classList.contains('abierta'); lc.classList.toggle('abierta', ab); t?.classList.toggle('abierta', ab); redib(); return; }
+  if (e.target.closest('#evTit')) { $('ev').classList.toggle('cerrado'); redib(); return; }
   const vu = e.target.closest('[data-vuelve]');
   if (vu) {
     const k = vu.dataset.vuelve;
@@ -666,6 +739,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#ficha .x') || (!ficha.hidden && !ficha.contains(e.target))) cerrarFicha();
 });
 document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && (e.target.classList?.contains('lc') || e.target.id === 'evTit')) { e.preventDefault(); e.target.click(); }
   if (e.key === 'Escape' && !ficha.hidden) cerrarFicha();
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('w')) { e.preventDefault(); fichaPalabra(e.target); }
   if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !e.target.closest?.('[contenteditable=true]')) { e.preventDefault(); deshacer(); }
@@ -682,6 +756,9 @@ $('menos').onclick = () => { fs = Math.max(14, fs - 1); LS('cuaderno-app:fs', fs
 let rq = 0; const redib = () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(dibujarTodo); };
 const ro = new ResizeObserver(redib); ro.observe(hoja);
 hoja.addEventListener('toggle', redib, true);
+addEventListener('scroll', redib, { passive: true });
+document.querySelectorAll('.glosa>.mg').forEach(m => m.addEventListener('scroll', redib, { passive: true }));
+const ro2 = new ResizeObserver(() => document.documentElement.style.setProperty('--arriba', (document.querySelector('header').offsetHeight + 12) + 'px')); ro2.observe(document.querySelector('header'));
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', redib);
 new MutationObserver(redib).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
@@ -689,12 +766,14 @@ new MutationObserver(redib).observe(document.documentElement, { attributes: true
 async function elegir() {
   if (timer) await guardar();
   const id = location.hash.slice(1);
-  D = TODO.domingos.find(d => d.id === id) || TODO.domingos[LS('cuaderno-app:ultimo') ? TODO.domingos.findIndex(d => d.id === LS('cuaderno-app:ultimo')) : 0] || TODO.domingos[0];
+  const hoyISO = (() => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); })();
+  const proximo = TODO.domingos.find(d => (d.f || '') >= hoyISO) || TODO.domingos[TODO.domingos.length - 1];
+  D = TODO.domingos.find(d => d.id === id) || TODO.domingos.find(d => d.id === LS('cuaderno-app:ultimo')) || proximo;
   LS('cuaderno-app:ultimo', D.id);
   $('domingo').value = D.id;
   CLAVE = 'cuaderno-app-' + D.id;
   historia.length = 0;
-  cerrarFicha(); render(); cargar();
+  cerrarFicha(); render(); cargar(); previas();
 }
 $('domingo').onchange = e => { location.hash = e.target.value; };
 addEventListener('hashchange', elegir);
@@ -729,43 +808,65 @@ const menuC = $('menuCopias');
 $('copias').onclick = e => { e.stopPropagation(); menuC.hidden = !menuC.hidden; $('copias').setAttribute('aria-expanded', !menuC.hidden); };
 document.addEventListener('click', e => { if (!menuC.hidden && !menuC.contains(e.target) && e.target !== $('copias')) { menuC.hidden = true; $('copias').setAttribute('aria-expanded', false); } });
 $('traer').onclick = () => { menuC.hidden = true; $('archivo').click(); };
+/* copias: juntan lo guardado en este aparato y en tu cuenta */
+const VACIO = () => ({ campos: {}, lect: {}, notas: [], trazos: [] });
+async function leerDomingo(c, id) {
+  const ya = Object.assign(VACIO(), LS('cuaderno-app-' + id) || {});
+  if (!c) return { ya, r1: null, r2: null };
+  const r1 = c.db.doc('data/users/' + c.id + '/cuaderno-app-' + id), r2 = c.db.doc('data/users/' + c.id + '/cuaderno-app-' + id + '-trazos');
+  try {
+    const [a, b] = await Promise.all([r1.get(), r2.get()]);
+    if (a.exists) { const d = a.data(); Object.assign(ya.campos, d.campos || {}); Object.assign(ya.lect, d.lect || {}); if (Array.isArray(d.notas) && d.notas.length) ya.notas = d.notas; }
+    if (b.exists) { try { const t = JSON.parse(b.data().trazos || '[]'); if (Array.isArray(t) && t.length) ya.trazos = t; } catch (x) {} }
+  } catch (e) {}
+  return { ya, r1, r2 };
+}
 $('archivo').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  let c; try { c = JSON.parse(await f.text()); } catch (x) { aviso('Ese archivo no es una copia del cuaderno.'); return; }
-  if (c?.app !== 'cuaderno-lectio' || typeof c.domingos !== 'object') { aviso('Ese archivo no es una copia del cuaderno.'); return; }
+  let c0; try { c0 = JSON.parse(await f.text()); } catch (x) { aviso('Ese archivo no es una copia del cuaderno.'); return; }
+  if (c0?.app !== 'cuaderno-lectio' || typeof c0.domingos !== 'object') { aviso('Ese archivo no es una copia del cuaderno.'); return; }
   if (timer) await guardar();
+  aviso('Trayendo tus notas…');
+  const c = await cuenta;
   let puestos = 0, guardados = 0;
-  for (const [id, d] of Object.entries(c.domingos)) {
+  for (const [id, d] of Object.entries(c0.domingos)) {
     if (!/^[a-z0-9-]{1,60}$/.test(id) || typeof d !== 'object' || !d) continue;
-    const k = 'cuaderno-app-' + id, ya = Object.assign({ campos: {}, lect: {}, notas: [], trazos: [] }, LS(k) || {});
+    const { ya, r1, r2 } = await leerDomingo(c, id);
     for (const [cid, v] of Object.entries(d.campos || {})) {
-      if (typeof v !== 'string') continue;
+      if (typeof v !== 'string' || !v.replace(/<[^>]*>|&nbsp;|\s/g, '')) continue;
       const tiene = (ya.campos[cid] || '').replace(/<[^>]*>|&nbsp;|\s/g, '');
-      if (tiene) { guardados++; continue; }
-      ya.campos[cid] = v; puestos++;
+      if (tiene && ya.campos[cid] !== v) { ya.campos[cid] += '<div><br></div><div>— traído de la copia —</div>' + v; guardados++; continue; }
+      if (!tiene) { ya.campos[cid] = v; puestos++; }
     }
     for (const [lid, v] of Object.entries(d.lect || {})) if (typeof v === 'string' && ya.lect[lid] == null) ya.lect[lid] = v;
     const idsN = new Set(ya.notas.map(n => n.id)), idsT = new Set(ya.trazos.map(t => t.id));
     for (const n of Array.isArray(d.notas) ? d.notas : []) if (n?.id && !idsN.has(n.id)) { ya.notas.push(n); puestos++; }
     for (const t of Array.isArray(d.trazos) ? d.trazos : []) if (t?.id && !idsT.has(t.id)) ya.trazos.push(t);
-    LS(k, ya);
+    LS('cuaderno-app-' + id, ya);
+    if (r1) { try { await r1.set({ campos: ya.campos, lect: ya.lect, notas: ya.notas, t: Date.now() }); await r2.set({ trazos: JSON.stringify(ya.trazos), t: Date.now() }); } catch (x) {} }
   }
-  if (docRef && leido) { S = Object.assign({ campos: {}, lect: {}, notas: [], trazos: [] }, LS(CLAVE) || {}); ponerTextos(); dibujarTodo(); await guardar(); }
-  else await cargar();
-  aviso(guardados ? `Listo: traje ${puestos} partes; ${guardados} espacios ya tenían texto y los dejé como estaban.` : `Listo: traje ${puestos} partes de tus notas.`);
+  await cargar();
+  aviso(guardados ? `Listo: traje ${puestos} partes nuevas. En ${guardados} espacios que ya tenían texto, agregué lo de la copia debajo.` : `Listo: traje ${puestos} partes de tus notas.`);
 };
 $('llevar').onclick = async () => {
   menuC.hidden = true;
   if (timer) await guardar();
-  const domingos = {};
-  for (const d of TODO.domingos) { const v = LS('cuaderno-app-' + d.id); if (v) domingos[d.id] = v; }
-  const blob = new Blob([JSON.stringify({ app: 'cuaderno-lectio', v: 1, hecho: new Date().toLocaleDateString('es'), domingos })], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mis-notas-cuaderno-lectio.json';
+  aviso('Juntando tus notas…');
+  const c = await cuenta, domingos = {};
+  for (const d of TODO.domingos) {
+    const { ya } = await leerDomingo(c, d.id);
+    const hay = Object.values(ya.campos).some(v => (v || '').replace(/<[^>]*>|&nbsp;|\s/g, '')) || ya.notas.length || ya.trazos.length || Object.keys(ya.lect).length;
+    if (hay) domingos[d.id] = ya;
+  }
+  const txt = JSON.stringify({ app: 'cuaderno-lectio', v: 1, hecho: new Date().toLocaleDateString('es'), domingos });
+  const nombre = 'mis-notas-cuaderno-lectio.json';
+  let dl = null; try { dl = await claude.use('downloads'); } catch (x) {}
+  if (dl) { try { await dl.save({ filename: nombre, data: new Blob([txt], { type: 'application/json' }) }); aviso('Listo: guardé la copia de tus notas.'); } catch (x) { aviso('No se guardó la copia.'); } return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = nombre;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  aviso('Si no se descargó, abrí la app instalada y probá desde ahí.');
+  aviso('Listo: la copia de tus notas se descargó (mis-notas-cuaderno-lectio.json).');
 };
-
 
 /* ---------- borrar este cuaderno de este aparato (solo lo suyo) ---------- */
 let borrarListo = 0;
@@ -782,6 +883,86 @@ $('borrarTodo').onclick = async e => {
   estado(docRef ? 'Borrado de este aparato; tu cuenta sigue igual' : 'Borrado de este aparato');
   aviso('Listo: borré tus notas del cuaderno de este aparato. Las otras apps no se tocaron.');
 };
+
+
+/* ---------- hojas de Estudio y Oración ---------- */
+const angosto = () => matchMedia('(max-width:1100px)').matches;
+function hojaLado(lado) {
+  const id = lado === 'izq' ? 'mgIzq' : 'mgDer', b = $(lado === 'izq' ? 'verIzq' : 'verDer'), h = $(id);
+  if (angosto()) { const ab = !h.classList.contains('abierta'); document.querySelectorAll('.glosa>.mg').forEach(x => x.classList.remove('abierta')); h.classList.toggle('abierta', ab); }
+  else { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); $('glosa').classList.toggle(lado === 'izq' ? 'sinIzq' : 'sinDer', !on); LS('cuaderno-app:hojas', { izq: $('verIzq').getAttribute('aria-pressed') === 'true', der: $('verDer').getAttribute('aria-pressed') === 'true' }); }
+  redib();
+}
+$('verIzq').onclick = () => hojaLado('izq'); $('verDer').onclick = () => hojaLado('der');
+document.querySelectorAll('.cerrar').forEach(b => b.onclick = () => $(b.dataset.cierra).classList.remove('abierta'));
+if (angosto()) { $('verIzq').setAttribute('aria-pressed', false); $('verDer').setAttribute('aria-pressed', false); }
+else { const hh = LS('cuaderno-app:hojas'); if (hh) { if (!hh.izq) { $('verIzq').setAttribute('aria-pressed', false); $('glosa').classList.add('sinIzq'); } if (!hh.der) { $('verDer').setAttribute('aria-pressed', false); $('glosa').classList.add('sinDer'); } } }
+
+/* ---------- Mis lectios: depósito privado (solo la dueña puede leerlo) ---------- */
+let indice = null;
+async function traerIndice() {
+  if (indice) return indice;
+  const c = await cuenta; if (!c) return null;
+  try { const sn = await c.db.doc('archivo/indice').get(); indice = sn.exists ? sn.data().items : []; } catch (e) { indice = null; }
+  return indice;
+}
+const fechaL = iso => { const [a, m, d] = iso.split('-'); return `${+d} de ${'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ')[m - 1]} de ${a}`; };
+const itemL = x => `<button data-nota="${esc(x.f)}">${esc(x.titulo)}<small>${esc(fechaL(x.creada))}${x.evangelio ? ' · ' + esc(x.evangelio) : ''}${x.domingo ? ' · ' + esc(x.domingo) : ''}</small></button>`;
+async function previas() {
+  const box = $('previas'), lst = await traerIndice(), d = D;
+  if (!lst || d !== D) { box.hidden = true; return; }
+  const mias = lst.filter(x => (D.dom && x.domingo === D.dom) || (D.extra || []).includes(x.f));
+  box.hidden = !mias.length;
+  box.innerHTML = `<details><summary><b>Tus lectios de otros años (${mias.length})</b></summary>${mias.map(itemL).join('')}</details>`;
+  const av = $('avisoPrev'); av.hidden = !mias.length;
+  av.innerHTML = mias.length ? `<p><b>✦</b> Ya hiciste ${mias.length === 1 ? 'una lectio' : mias.length + ' lectios'} de este domingo. Podés consultarla${mias.length === 1 ? '' : 's'}:</p>` + mias.map(x => `<button data-nota="${esc(x.f)}">${esc(x.titulo)} · ${esc(x.creada.slice(0, 4))}</button>`).join('') : '';
+  marcarSelector(lst);
+}
+let selMarcado = false;
+function marcarSelector(lst) {
+  if (selMarcado || !TODO) return; selMarcado = true;
+  for (const o of $('domingo').options) {
+    const d = TODO.domingos.find(x => x.id === o.value); if (!d) continue;
+    const n = lst.filter(x => (d.dom && x.domingo === d.dom) || (d.extra || []).includes(x.f)).length;
+    if (n) o.textContent = d.menu + ` · ✦ ${n === 1 ? '1 lectio tuya' : n + ' lectios tuyas'}`;
+  }
+}
+const capaL = $('capaL'), hojaL = $('hojaL'); let volverA = null;
+function abrirCapa(html) { hojaL.innerHTML = `<button class="xl" aria-label="Cerrar">×</button>` + html; capaL.hidden = false; hojaL.scrollTop = 0; hojaL.querySelector('.xl').focus(); }
+function cerrarCapa() { capaL.hidden = true; hojaL.innerHTML = ''; if (volverA) { volverA.focus(); volverA = null; } }
+async function archivoL() {
+  abrirCapa(`<h2>Mis lectios</h2><p class="meta">Tus lectios de años anteriores. Solo vos podés verlas.</p><input id="buscar" type="search" placeholder="Buscar por título, Evangelio o domingo"><div class="lista" id="lista">Cargando…</div>`);
+  const lst = await traerIndice();
+  const pintar = () => {
+    if (!lst) { $('lista').textContent = 'No pude abrir tus lectios. Revisá la conexión y volvé a intentar.'; return; }
+    const q = ($('buscar')?.value || '').toLowerCase();
+    const xs = lst.filter(x => !q || [x.titulo, x.evangelio, x.domingo, x.creada].join(' ').toLowerCase().includes(q));
+    let anio = '', h = '';
+    for (const x of xs) { const a = x.creada.slice(0, 4); if (a !== anio) { anio = a; h += `<h3>${a}</h3>`; } h += itemL(x); }
+    $('lista').innerHTML = h || '<p class="meta">No encontré ninguna con esas palabras.</p>';
+  };
+  pintar(); $('buscar')?.addEventListener('input', pintar);
+}
+async function leerL(f, desdeArchivo) {
+  abrirCapa(`<p class="meta">Abriendo…</p>`);
+  const c = await cuenta; let d = null;
+  try { const sn = c && await c.db.doc('archivo/' + f).get(); d = sn && sn.exists ? sn.data() : null; } catch (e) {}
+  if (!d) { hojaL.querySelector('.meta').textContent = 'No pude abrir esta lectio.'; return; }
+  abrirCapa(`${desdeArchivo ? '<button class="volverL" id="volverL">← Mis lectios</button>' : ''}<h2>${esc(d.titulo)}</h2>
+    <p class="meta">Escrita el ${esc(fechaL(d.creada))}${d.evangelio ? ' · ' + esc(d.evangelio) : ''}${d.domingo ? ' · ' + esc(d.domingo) : ''}</p><div class="textoL"></div>`);
+  hojaL.querySelector('.textoL').textContent = d.texto;
+  $('volverL')?.addEventListener('click', () => archivoL());
+}
+$('verArch').onclick = e => { volverA = e.currentTarget; archivoL(); };
+document.addEventListener('click', e => {
+  const n = e.target.closest('[data-nota]');
+  if (n) { e.stopPropagation(); if (!volverA) volverA = n; return leerL(n.dataset.nota, !!n.closest('#lista')); }
+  if (e.target === capaL || e.target.closest('#hojaL .xl')) cerrarCapa();
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !capaL.hidden) cerrarCapa(); });
+
+/* fuera de Claude (GitHub o archivo) no hay depósito privado: se esconde el botón */
+cuenta.then(c => { if (!c && !document.getElementById('archivoLocal')) $('verArch').hidden = true; });
 
 /* ---------- arrancar ---------- */
 ponerModo(modo);
