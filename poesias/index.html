@@ -18,7 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;ov
 </head>
 <body>
 <header>
-<div style="max-width:900px;margin:0 auto;padding:24px 16px 6px;text-align:center">
+<div style="max-width:900px;margin:0 auto;padding:12px 16px 2px;text-align:center">
 <h1 style="margin:0;font-size:1.6rem">Tesoro hispánico</h1>
 <p style="margin:.3rem 0 0;color:var(--soft);font-family:system-ui,sans-serif;font-size:.9rem">Cuaderno de poesías · tocá la hoja o usá las flechas para pasar las páginas</p>
 </div>
@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;ov
 <style>
 input.f{display:none}
 .viewport{width:100%;overflow:hidden;padding:10px 0 4px}
-.stage{--w:min(380px,46vw);--h:calc(var(--w)*1.42);width:calc(var(--w)*2);height:var(--h);margin:0 auto;perspective:2200px;position:relative}
+.stage{--w:min(48vw,calc((100vh - 130px) / 1.42));--h:calc(var(--w)*1.42);width:calc(var(--w)*2);height:var(--h);margin:0 auto;perspective:2200px;position:relative}
 .book{position:absolute;left:var(--w);top:0;width:var(--w);height:var(--h);transform-style:preserve-3d}
 @media (max-width:700px){.stage{--w:min(92vw,420px);width:var(--w)}.book{left:0}}
 .leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .8s ease,z-index 0s .4s;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -45,11 +45,11 @@ input.f{display:none}
 .tag{font-family:system-ui,sans-serif;font-size:calc(var(--w)*.03);letter-spacing:.05em;text-transform:uppercase;color:#8a7f6a;margin:0 0 .2em}
 .memo{font-family:system-ui,sans-serif;font-size:calc(var(--w)*.03);color:#b8862b;margin:0 0 .4em}
 .sigue{font-family:system-ui,sans-serif;font-size:calc(var(--w)*.028);color:#8a7f6a;margin:0 0 .4em;font-style:italic}
-.verso{white-space:pre-line;margin:0 0 .55em;font-size:calc(var(--w)*.037);line-height:1.5}
-.prosa,.ref{margin:0 0 .5em;font-size:calc(var(--w)*.035);line-height:1.5}
+.verso{white-space:pre-line;margin:0 0 .55em;font-size:calc(var(--w)*.04);line-height:1.45}
+.prosa,.ref{margin:0 0 .5em;font-size:calc(var(--w)*.038);line-height:1.5}
 .ref{margin:0 0 .25em}
 .resp{font-family:system-ui,sans-serif;font-size:calc(var(--w)*.03);color:#b23a3a;margin:-.3em 0 .6em}
-.glosa,.nota,.virtud{font-family:system-ui,sans-serif;font-size:calc(var(--w)*.027);line-height:1.45;color:#5b5446;margin:.3em 0 .3em;border-top:1px dashed #d8cfbd;padding-top:.35em}
+.glosa,.nota,.virtud{font-family:system-ui,sans-serif;font-size:calc(var(--w)*.03);line-height:1.45;color:#5b5446;margin:.3em 0 .3em;border-top:1px dashed #d8cfbd;padding-top:.35em}
 .glosa b,.virtud b{color:#2f6b4f}
 .pg{margin-top:auto;text-align:center;font-family:system-ui,sans-serif;font-size:calc(var(--w)*.03);color:#8a7f6a}
 .sep{justify-content:center;text-align:center}
@@ -100,20 +100,21 @@ input.f{display:none}
 #h37:checked~.viewport .stage .book>label:nth-child(38){transform:rotateY(-180deg);z-index:38!important}
 #h38:checked~.viewport .stage .book>label:nth-child(39){transform:rotateY(-180deg);z-index:39!important}
 #h39:checked~.viewport .stage .book>label:nth-child(40){transform:rotateY(-180deg);z-index:40!important}
+#h40:checked~.viewport .stage .book>label:nth-child(41){transform:rotateY(-180deg);z-index:41!important}
 </style>
-<input class="f" type="checkbox" id="h0"><input class="f" type="checkbox" id="h1"><input class="f" type="checkbox" id="h2"><input class="f" type="checkbox" id="h3"><input class="f" type="checkbox" id="h4"><input class="f" type="checkbox" id="h5"><input class="f" type="checkbox" id="h6"><input class="f" type="checkbox" id="h7"><input class="f" type="checkbox" id="h8"><input class="f" type="checkbox" id="h9"><input class="f" type="checkbox" id="h10"><input class="f" type="checkbox" id="h11"><input class="f" type="checkbox" id="h12"><input class="f" type="checkbox" id="h13"><input class="f" type="checkbox" id="h14"><input class="f" type="checkbox" id="h15"><input class="f" type="checkbox" id="h16"><input class="f" type="checkbox" id="h17"><input class="f" type="checkbox" id="h18"><input class="f" type="checkbox" id="h19"><input class="f" type="checkbox" id="h20"><input class="f" type="checkbox" id="h21"><input class="f" type="checkbox" id="h22"><input class="f" type="checkbox" id="h23"><input class="f" type="checkbox" id="h24"><input class="f" type="checkbox" id="h25"><input class="f" type="checkbox" id="h26"><input class="f" type="checkbox" id="h27"><input class="f" type="checkbox" id="h28"><input class="f" type="checkbox" id="h29"><input class="f" type="checkbox" id="h30"><input class="f" type="checkbox" id="h31"><input class="f" type="checkbox" id="h32"><input class="f" type="checkbox" id="h33"><input class="f" type="checkbox" id="h34"><input class="f" type="checkbox" id="h35"><input class="f" type="checkbox" id="h36"><input class="f" type="checkbox" id="h37"><input class="f" type="checkbox" id="h38"><input class="f" type="checkbox" id="h39">
+<input class="f" type="checkbox" id="h0"><input class="f" type="checkbox" id="h1"><input class="f" type="checkbox" id="h2"><input class="f" type="checkbox" id="h3"><input class="f" type="checkbox" id="h4"><input class="f" type="checkbox" id="h5"><input class="f" type="checkbox" id="h6"><input class="f" type="checkbox" id="h7"><input class="f" type="checkbox" id="h8"><input class="f" type="checkbox" id="h9"><input class="f" type="checkbox" id="h10"><input class="f" type="checkbox" id="h11"><input class="f" type="checkbox" id="h12"><input class="f" type="checkbox" id="h13"><input class="f" type="checkbox" id="h14"><input class="f" type="checkbox" id="h15"><input class="f" type="checkbox" id="h16"><input class="f" type="checkbox" id="h17"><input class="f" type="checkbox" id="h18"><input class="f" type="checkbox" id="h19"><input class="f" type="checkbox" id="h20"><input class="f" type="checkbox" id="h21"><input class="f" type="checkbox" id="h22"><input class="f" type="checkbox" id="h23"><input class="f" type="checkbox" id="h24"><input class="f" type="checkbox" id="h25"><input class="f" type="checkbox" id="h26"><input class="f" type="checkbox" id="h27"><input class="f" type="checkbox" id="h28"><input class="f" type="checkbox" id="h29"><input class="f" type="checkbox" id="h30"><input class="f" type="checkbox" id="h31"><input class="f" type="checkbox" id="h32"><input class="f" type="checkbox" id="h33"><input class="f" type="checkbox" id="h34"><input class="f" type="checkbox" id="h35"><input class="f" type="checkbox" id="h36"><input class="f" type="checkbox" id="h37"><input class="f" type="checkbox" id="h38"><input class="f" type="checkbox" id="h39"><input class="f" type="checkbox" id="h40">
 <div class="viewport"><div class="stage"><div class="book">
-<label class="leaf" for="h0" style="z-index:40"><div class="face cover"><div class="etiqueta"><h3>Tesoro hispánico</h3><p>Cuaderno de poesías</p><small>Ciclo Alegórico · 3.º y 4.º grado</small></div></div><div class="face back"><h4 class="t">Tesoro hispánico</h4><p class="prosa">Romances, poesías, sonetos, canciones, fábulas, refranes, leyendas y vidas del acervo hispánico, para tener siempre a mano en clase.</p><p class="prosa">Colegio San Esteban · 2027</p><div class="pg">0</div></div></label>
-<label class="leaf" for="h1" style="z-index:39"><div class="face"><h4 class="t">Índice</h4><p class="idx"><span>Romances</span><span>3</span></p><p class="idx"><span>Poesías españolas</span><span>15</span></p><p class="idx"><span>Sonetos</span><span>24</span></p><p class="idx"><span>Poesías americanas</span><span>29</span></p><p class="idx"><span>Canciones</span><span>38</span></p><p class="idx"><span>Fábulas</span><span>42</span></p><p class="idx"><span>Refranes y adivinanzas</span><span>54</span></p><p class="idx"><span>Leyendas</span><span>60</span></p><p class="idx"><span>Vidas de santos y próceres</span><span>71</span></p><div class="pg">1</div></div><div class="face back"><h4 class="t">Cómo leo una poesía</h4><p class="prosa"><b>1. Escucho</b> a la maestra y después leemos a coro.</p><p class="prosa"><b>2. Pregunto:</b> ¿qué?, ¿quién?, ¿dónde?, ¿cuándo?, ¿cómo?, ¿por qué?, ¿para qué?</p><p class="prosa"><b>3. Subo a los tres Castillos:</b> las Letras (¿qué dice?), el Orden (¿por qué lo dice así?) y la Belleza (¿para qué me lo dice?).</p><p class="prosa"><b>4. Escribo:</b> copio la poesía en cursiva en mi cuaderno.</p><div class="pg">2</div></div></label>
-<label class="leaf" for="h2" style="z-index:38"><div class="face sep"><div class="divisor"><h3>Romances</h3><p>Del romancero viejo: épicos, fronterizos, líricos y cantados.</p><div class="orn">✎</div></div></div><div class="face back "><p class="tag">Romance épico · fragmento</p><h4 class="t">La jura de Santa Gadea</h4><p class="memo">★ para memorizar</p><p class="verso">En Santa Gadea de Burgos,
+<label class="leaf" for="h0" style="z-index:41"><div class="face cover"><div class="etiqueta"><h3>Tesoro hispánico</h3><p>Cuaderno de poesías</p><small>Ciclo Alegórico · 3.º y 4.º grado</small></div></div><div class="face back"><h4 class="t">Tesoro hispánico</h4><p class="prosa">Romances, poesías, sonetos, canciones, fábulas, refranes, leyendas y vidas del acervo hispánico, para tener siempre a mano en clase.</p><p class="prosa">Colegio San Esteban · 2027</p><div class="pg">0</div></div></label>
+<label class="leaf" for="h1" style="z-index:40"><div class="face"><h4 class="t">Índice</h4><p class="idx"><span>Romances</span><span>3</span></p><p class="idx"><span>Poesías españolas</span><span>16</span></p><p class="idx"><span>Sonetos</span><span>25</span></p><p class="idx"><span>Poesías americanas</span><span>31</span></p><p class="idx"><span>Canciones</span><span>40</span></p><p class="idx"><span>Fábulas</span><span>44</span></p><p class="idx"><span>Refranes y adivinanzas</span><span>56</span></p><p class="idx"><span>Leyendas</span><span>63</span></p><p class="idx"><span>Vidas de santos y próceres</span><span>74</span></p><div class="pg">1</div></div><div class="face back"><h4 class="t">Cómo leo una poesía</h4><p class="prosa"><b>1. Escucho</b> a la maestra y después leemos a coro.</p><p class="prosa"><b>2. Pregunto:</b> ¿qué?, ¿quién?, ¿dónde?, ¿cuándo?, ¿cómo?, ¿por qué?, ¿para qué?</p><p class="prosa"><b>3. Subo a los tres Castillos:</b> las Letras (¿qué dice?), el Orden (¿por qué lo dice así?) y la Belleza (¿para qué me lo dice?).</p><p class="prosa"><b>4. Escribo:</b> copio la poesía en cursiva en mi cuaderno.</p><div class="pg">2</div></div></label>
+<label class="leaf" for="h2" style="z-index:39"><div class="face sep"><div class="divisor"><h3>Romances</h3><p>Del romancero viejo: épicos, fronterizos, líricos y cantados.</p><div class="orn">✎</div></div></div><div class="face back "><p class="tag">Romance épico · fragmento</p><h4 class="t">La jura de Santa Gadea</h4><p class="memo">★ para memorizar</p><p class="verso">En Santa Gadea de Burgos,
 do juran los hijosdalgo,
 allí toma juramento
 el Cid al rey castellano,
 sobre un cerrojo de hierro
 y una ballesta de palo.
 Las juras eran tan recias
-que al buen rey ponen espanto.</p><p class="nota">El Cid, el caballero más famoso de Castilla, obliga al rey Alfonso a jurar que no tuvo parte en la muerte de su hermano. Es valiente decir la verdad aun ante el rey.</p><p class="glosa"><b>Palabras:</b> <em>do</em>: donde · <em>hijosdalgo</em>: nobles, caballeros · <em>juras</em>: juramentos · <em>recias</em>: fuertes, duras.</p><div class="pg">4</div></div></label>
-<label class="leaf" for="h3" style="z-index:37"><div class="face "><p class="tag">Romance épico · fragmento</p><h4 class="t">La derrota de don Rodrigo</h4><p class="verso">Las huestes de don Rodrigo
+que al buen rey ponen espanto.</p><p class="nota">El Cid, el caballero más famoso de Castilla, obliga al rey Alfonso a jurar que no tuvo parte en la muerte de su hermano. Es valiente decir la verdad aun ante el rey.</p><div class="pg">4</div></div></label>
+<label class="leaf" for="h3" style="z-index:38"><div class="face "><p class="sigue">(sigue) La jura de Santa Gadea</p><p class="glosa"><b>Palabras:</b> <em>do</em>: donde · <em>hijosdalgo</em>: nobles, caballeros · <em>juras</em>: juramentos · <em>recias</em>: fuertes, duras.</p><div class="pg">5</div></div><div class="face back "><p class="tag">Romance épico · fragmento</p><h4 class="t">La derrota de don Rodrigo</h4><p class="verso">Las huestes de don Rodrigo
 desmayaban y huían
 cuando en la octava batalla
 sus enemigos vencían.
@@ -124,8 +125,8 @@ que no lleva compañía;
 el caballo, de cansado,
 ya mudar no se podía;
 camina por donde quiere,
-que no le estorba la vía.</p><p class="nota">Rodrigo fue el último rey de los godos. Cuando perdió la batalla contra los moros, en el año 711, empezó la historia que siglos después terminaría en la Reconquista.</p><div class="pg">5</div></div><div class="face back "><p class="sigue">(sigue) La derrota de don Rodrigo</p><p class="glosa"><b>Palabras:</b> <em>huestes</em>: ejércitos · <em>desmayaban</em>: perdían el ánimo · <em>el real</em>: el campamento del rey · <em>desventurado</em>: sin suerte, desdichado · <em>mudar</em>: moverse, dar un paso más.</p><div class="pg">6</div></div></label>
-<label class="leaf" for="h4" style="z-index:36"><div class="face "><p class="tag">Romance fronterizo</p><h4 class="t">Romance de Abenámar</h4><p class="verso">—¡Abenámar, Abenámar,
+que no le estorba la vía.</p><div class="pg">6</div></div></label>
+<label class="leaf" for="h4" style="z-index:37"><div class="face "><p class="sigue">(sigue) La derrota de don Rodrigo</p><p class="nota">Rodrigo fue el último rey de los godos. Cuando perdió la batalla contra los moros, en el año 711, empezó la historia que siglos después terminaría en la Reconquista.</p><p class="glosa"><b>Palabras:</b> <em>huestes</em>: ejércitos · <em>desmayaban</em>: perdían el ánimo · <em>el real</em>: el campamento del rey · <em>desventurado</em>: sin suerte, desdichado · <em>mudar</em>: moverse, dar un paso más.</p><div class="pg">7</div></div><div class="face back "><p class="tag">Romance fronterizo</p><h4 class="t">Romance de Abenámar</h4><p class="verso">—¡Abenámar, Abenámar,
 moro de la morería,
 el día que tú naciste
 grandes señales había!
@@ -170,8 +171,8 @@ a Córdoba y a Sevilla.
 —Casada soy, rey don Juan,
 casada soy, que no viuda;
 el moro que a mí me tiene
-muy grande bien me quería.</p><div class="pg">7</div></div><div class="face back "><p class="sigue">(sigue) Romance de Abenámar</p><p class="nota">El rey cristiano mira Granada desde lejos y le habla a la ciudad como si fuera una novia. Para conversar: ¿por qué Granada "está casada"?</p><p class="glosa"><b>Palabras:</b> <em>morería</em>: tierra de moros · <em>villanía</em>: acción mala, sin honor · <em>aquesa</em>: esa · <em>Alixares</em>: un palacio de recreo de Granada · <em>doblas</em>: monedas de oro · <em>arras y dote</em>: los regalos que se daban al casarse.</p><div class="pg">8</div></div></label>
-<label class="leaf" for="h5" style="z-index:35"><div class="face "><p class="tag">Romance lírico</p><h4 class="t">El conde Arnaldos</h4><p class="verso">¡Quién hubiera tal ventura
+muy grande bien me quería.</p><div class="pg">8</div></div></label>
+<label class="leaf" for="h5" style="z-index:36"><div class="face "><p class="sigue">(sigue) Romance de Abenámar</p><p class="nota">El rey cristiano mira Granada desde lejos y le habla a la ciudad como si fuera una novia. Para conversar: ¿por qué Granada "está casada"?</p><p class="glosa"><b>Palabras:</b> <em>morería</em>: tierra de moros · <em>villanía</em>: acción mala, sin honor · <em>aquesa</em>: esa · <em>Alixares</em>: un palacio de recreo de Granada · <em>doblas</em>: monedas de oro · <em>arras y dote</em>: los regalos que se daban al casarse.</p><div class="pg">9</div></div><div class="face back "><p class="tag">Romance lírico</p><h4 class="t">El conde Arnaldos</h4><p class="verso">¡Quién hubiera tal ventura
 sobre las aguas del mar
 como hubo el conde Arnaldos
 la mañana de San Juan!
@@ -198,8 +199,8 @@ dígasme ora ese cantar.
 Respondiole el marinero,
 tal respuesta le fue a dar:
 —Yo no digo mi canción
-sino a quien conmigo va.</p><div class="pg">9</div></div><div class="face back "><p class="sigue">(sigue) El conde Arnaldos</p><p class="nota">Un romance que termina con un misterio. ¿Qué canción será? ¿Subirá el conde a la galera?</p><p class="glosa"><b>Palabras:</b> <em>ventura</em>: suerte · <em>falcón</em>: halcón · <em>cebar</em>: dar de comer · <em>galera</em>: barco grande de velas y remos · <em>jarcia</em>: las cuerdas del barco · <em>oro torzal</em>: hilo de oro retorcido · <em>áncoras</em>: anclas · <em>amainar</em>: calmarse · <em>ora</em>: ahora.</p><div class="pg">10</div></div></label>
-<label class="leaf" for="h6" style="z-index:34"><div class="face "><p class="tag">Romance lírico</p><h4 class="t">El prisionero</h4><p class="verso">Que por mayo era, por mayo,
+sino a quien conmigo va.</p><div class="pg">10</div></div></label>
+<label class="leaf" for="h6" style="z-index:35"><div class="face "><p class="sigue">(sigue) El conde Arnaldos</p><p class="nota">Un romance que termina con un misterio. ¿Qué canción será? ¿Subirá el conde a la galera?</p><p class="glosa"><b>Palabras:</b> <em>ventura</em>: suerte · <em>falcón</em>: halcón · <em>cebar</em>: dar de comer · <em>galera</em>: barco grande de velas y remos · <em>jarcia</em>: las cuerdas del barco · <em>oro torzal</em>: hilo de oro retorcido · <em>áncoras</em>: anclas · <em>amainar</em>: calmarse · <em>ora</em>: ahora.</p><div class="pg">11</div></div><div class="face back "><p class="tag">Romance lírico</p><h4 class="t">El prisionero</h4><p class="verso">Que por mayo era, por mayo,
 cuando hace la calor,
 cuando los trigos encañan
 y están los campos en flor,
@@ -214,8 +215,8 @@ ni cuándo las noches son,
 sino por una avecilla
 que me cantaba al albor.
 Matómela un ballestero;
-¡déle Dios mal galardón!</p><div class="pg">11</div></div><div class="face back "><p class="sigue">(sigue) El prisionero</p><p class="glosa"><b>Palabras:</b> <em>encañan</em>: echan la caña, crecen · <em>calandria</em>: un pájaro cantor · <em>cuitado</em>: afligido, con pena · <em>albor</em>: el amanecer · <em>ballestero</em>: el que tira con ballesta · <em>galardón</em>: premio.</p><div class="pg">12</div></div></label>
-<label class="leaf" for="h7" style="z-index:33"><div class="face "><p class="tag">Romance cantado · tradicional · fragmento</p><h4 class="t">El conde Olinos</h4><p class="verso">Madrugaba el conde Olinos,
+¡déle Dios mal galardón!</p><div class="pg">12</div></div></label>
+<label class="leaf" for="h7" style="z-index:34"><div class="face "><p class="sigue">(sigue) El prisionero</p><p class="glosa"><b>Palabras:</b> <em>encañan</em>: echan la caña, crecen · <em>calandria</em>: un pájaro cantor · <em>cuitado</em>: afligido, con pena · <em>albor</em>: el amanecer · <em>ballestero</em>: el que tira con ballesta · <em>galardón</em>: premio.</p><div class="pg">13</div></div><div class="face back "><p class="tag">Romance cantado · tradicional · fragmento</p><h4 class="t">El conde Olinos</h4><p class="verso">Madrugaba el conde Olinos,
 mañanita de San Juan,
 a dar agua a su caballo
 a las orillas del mar.
@@ -230,8 +231,9 @@ la sirena de la mar.
 —No es la sirenita, madre,
 que esa tiene otro cantar;
 es la voz del conde Olinos
-que por mí penando está.</p><div class="pg">13</div></div><div class="face back "><p class="sigue">(sigue) El conde Olinos</p><p class="nota">Se canta todavía en muchos pueblos de España y de América. Es hermano del conde Arnaldos: los dos cantan junto al mar en la mañana de San Juan.</p><div class="pg">14</div></div></label>
-<label class="leaf" for="h8" style="z-index:32"><div class="face sep"><div class="divisor"><h3>Poesías españolas</h3><p>De Manrique al Romanticismo.</p><div class="orn">✎</div></div></div><div class="face back "><p class="tag">Jorge Manrique · siglo XV · fragmento</p><h4 class="t">Coplas por la muerte de su padre</h4><p class="verso">Nuestras vidas son los ríos
+que por mí penando está.</p><div class="pg">14</div></div></label>
+<label class="leaf" for="h8" style="z-index:33"><div class="face "><p class="sigue">(sigue) El conde Olinos</p><p class="nota">Se canta todavía en muchos pueblos de España y de América. Es hermano del conde Arnaldos: los dos cantan junto al mar en la mañana de San Juan.</p><div class="pg">15</div></div><div class="face back sep"><div class="divisor"><h3>Poesías españolas</h3><p>De Manrique al Romanticismo.</p><div class="orn">✎</div></div></div></label>
+<label class="leaf" for="h9" style="z-index:32"><div class="face "><p class="tag">Jorge Manrique · siglo XV · fragmento</p><h4 class="t">Coplas por la muerte de su padre</h4><p class="verso">Nuestras vidas son los ríos
 que van a dar en la mar,
 que es el morir;
 allí van los señoríos
@@ -242,8 +244,8 @@ allí los otros medianos
 y más chicos,
 allegados, son iguales
 los que viven por sus manos
-y los ricos.</p><p class="glosa"><b>Palabras:</b> <em>señoríos</em>: los reinos y los poderosos · <em>caudales</em>: grandes, de mucha agua · <em>allegados</em>: cuando llegan · <em>los que viven por sus manos</em>: los que trabajan para vivir.</p><div class="pg">16</div></div></label>
-<label class="leaf" for="h9" style="z-index:31"><div class="face "><p class="sigue">(sigue) Coplas por la muerte de su padre</p><p class="nota">Para conversar: si la vida es un río, ¿qué es la mar? ¿Por qué al llegar todos son iguales?</p><div class="pg">17</div></div><div class="face back "><p class="tag">Santa Teresa de Jesús</p><h4 class="t">Nada te turbe</h4><p class="memo">★ para memorizar</p><p class="verso">Nada te turbe,
+y los ricos.</p><div class="pg">17</div></div><div class="face back "><p class="sigue">(sigue) Coplas por la muerte de su padre</p><p class="glosa"><b>Palabras:</b> <em>señoríos</em>: los reinos y los poderosos · <em>caudales</em>: grandes, de mucha agua · <em>allegados</em>: cuando llegan · <em>los que viven por sus manos</em>: los que trabajan para vivir.</p><p class="nota">Para conversar: si la vida es un río, ¿qué es la mar? ¿Por qué al llegar todos son iguales?</p><div class="pg">18</div></div></label>
+<label class="leaf" for="h10" style="z-index:31"><div class="face "><p class="tag">Santa Teresa de Jesús</p><h4 class="t">Nada te turbe</h4><p class="memo">★ para memorizar</p><p class="verso">Nada te turbe,
 nada te espante,
 todo se pasa,
 Dios no se muda;
@@ -251,25 +253,25 @@ la paciencia
 todo lo alcanza;
 quien a Dios tiene
 nada le falta:
-solo Dios basta.</p><p class="glosa"><b>Palabras:</b> <em>turbe</em>: inquiete, preocupe · <em>no se muda</em>: no cambia.</p><div class="pg">18</div></div></label>
-<label class="leaf" for="h10" style="z-index:30"><div class="face "><p class="tag">Fray Luis de León · primera estrofa</p><h4 class="t">Vida retirada</h4><p class="verso">¡Qué descansada vida
+solo Dios basta.</p><p class="glosa"><b>Palabras:</b> <em>turbe</em>: inquiete, preocupe · <em>no se muda</em>: no cambia.</p><div class="pg">19</div></div><div class="face back "><p class="tag">Fray Luis de León · primera estrofa</p><h4 class="t">Vida retirada</h4><p class="verso">¡Qué descansada vida
 la del que huye el mundanal ruido,
 y sigue la escondida
 senda, por donde han ido
-los pocos sabios que en el mundo han sido!</p><p class="glosa"><b>Palabras:</b> <em>mundanal ruido</em>: el ruido y el apuro del mundo · <em>senda</em>: camino angosto.</p><div class="pg">19</div></div><div class="face back "><p class="tag">Francisco de Quevedo · letrilla · comienzo</p><h4 class="t">Poderoso caballero es don Dinero</h4><p class="verso">Madre, yo al oro me humillo,
+los pocos sabios que en el mundo han sido!</p><p class="glosa"><b>Palabras:</b> <em>mundanal ruido</em>: el ruido y el apuro del mundo · <em>senda</em>: camino angosto.</p><div class="pg">20</div></div></label>
+<label class="leaf" for="h11" style="z-index:30"><div class="face "><p class="tag">Francisco de Quevedo · letrilla · comienzo</p><h4 class="t">Poderoso caballero es don Dinero</h4><p class="verso">Madre, yo al oro me humillo,
 él es mi amante y mi amado,
 pues de puro enamorado
 anda continuo amarillo.
 Que pues doblón o sencillo
 hace todo cuanto quiero,
 poderoso caballero
-es don Dinero.</p><p class="glosa"><b>Palabras:</b> <em>me humillo</em>: me inclino, me rindo · <em>continuo</em>: siempre · <em>doblón</em> y <em>sencillo</em>: monedas, una de mucho valor y otra de poco.</p><p class="nota">Una burla: Quevedo hace del dinero un caballero enamorado, tan pálido de amor que se puso amarillo, como el oro.</p><div class="pg">20</div></div></label>
-<label class="leaf" for="h11" style="z-index:29"><div class="face "><p class="tag">Pedro Calderón de la Barca · La vida es sueño · fragmento</p><h4 class="t">¿Qué es la vida?</h4><p class="memo">★ para memorizar</p><p class="verso">¿Qué es la vida? Un frenesí.
+es don Dinero.</p><p class="glosa"><b>Palabras:</b> <em>me humillo</em>: me inclino, me rindo · <em>continuo</em>: siempre · <em>doblón</em> y <em>sencillo</em>: monedas, una de mucho valor y otra de poco.</p><p class="nota">Una burla: Quevedo hace del dinero un caballero enamorado, tan pálido de amor que se puso amarillo, como el oro.</p><div class="pg">21</div></div><div class="face back "><p class="tag">Pedro Calderón de la Barca · La vida es sueño · fragmento</p><h4 class="t">¿Qué es la vida?</h4><p class="memo">★ para memorizar</p><p class="verso">¿Qué es la vida? Un frenesí.
 ¿Qué es la vida? Una ilusión,
 una sombra, una ficción,
 y el mayor bien es pequeño;
 que toda la vida es sueño,
-y los sueños, sueños son.</p><p class="glosa"><b>Palabras:</b> <em>frenesí</em>: locura pasajera · <em>ficción</em>: algo inventado, que no es real.</p><p class="nota">Lo dice Segismundo, un príncipe que vivió encerrado en una torre y ya no sabe si está despierto o soñando.</p><div class="pg">21</div></div><div class="face back "><p class="tag">José de Espronceda · fragmento</p><h4 class="t">Canción del pirata</h4><p class="verso">Con diez cañones por banda,
+y los sueños, sueños son.</p><p class="glosa"><b>Palabras:</b> <em>frenesí</em>: locura pasajera · <em>ficción</em>: algo inventado, que no es real.</p><p class="nota">Lo dice Segismundo, un príncipe que vivió encerrado en una torre y ya no sabe si está despierto o soñando.</p><div class="pg">22</div></div></label>
+<label class="leaf" for="h12" style="z-index:29"><div class="face "><p class="tag">José de Espronceda · fragmento</p><h4 class="t">Canción del pirata</h4><p class="verso">Con diez cañones por banda,
 viento en popa, a toda vela,
 no corta el mar, sino vuela
 un velero bergantín;
@@ -279,9 +281,8 @@ en todo mar conocido
 del uno al otro confín.</p><p class="verso">Que es mi barco mi tesoro,
 que es mi Dios la libertad,
 mi ley, la fuerza y el viento,
-mi única patria, la mar.</p><div class="pg">22</div></div></label>
-<label class="leaf" for="h12" style="z-index:28"><div class="face "><p class="sigue">(sigue) Canción del pirata</p><p class="glosa"><b>Palabras:</b> <em>por banda</em>: a cada lado del barco · <em>viento en popa</em>: con el viento de atrás, a toda velocidad · <em>bergantín</em> y <em>bajel</em>: barcos de vela · <em>confín</em>: el fin, el borde del mundo.</p><div class="pg">23</div></div><div class="face back sep"><div class="divisor"><h3>Sonetos</h3><p>Catorce versos: dos cuartetos y dos tercetos.</p><div class="orn">✎</div></div></div></label>
-<label class="leaf" for="h13" style="z-index:27"><div class="face "><p class="tag">Lope de Vega · soneto</p><h4 class="t">¿Qué tengo yo, que mi amistad procuras?</h4><p class="verso">¿Qué tengo yo, que mi amistad procuras?
+mi única patria, la mar.</p><div class="pg">23</div></div><div class="face back "><p class="sigue">(sigue) Canción del pirata</p><p class="glosa"><b>Palabras:</b> <em>por banda</em>: a cada lado del barco · <em>viento en popa</em>: con el viento de atrás, a toda velocidad · <em>bergantín</em> y <em>bajel</em>: barcos de vela · <em>confín</em>: el fin, el borde del mundo.</p><div class="pg">24</div></div></label>
+<label class="leaf" for="h13" style="z-index:28"><div class="face sep"><div class="divisor"><h3>Sonetos</h3><p>Catorce versos: dos cuartetos y dos tercetos.</p><div class="orn">✎</div></div></div><div class="face back "><p class="tag">Lope de Vega · soneto</p><h4 class="t">¿Qué tengo yo, que mi amistad procuras?</h4><p class="verso">¿Qué tengo yo, que mi amistad procuras?
 ¿Qué interés se te sigue, Jesús mío,
 que a mi puerta, cubierto de rocío,
 pasas las noches del invierno oscuras?</p><p class="verso">¡Oh, cuánto fueron mis entrañas duras,
@@ -289,10 +290,10 @@ pues no te abrí! ¡Qué extraño desvarío,
 si de mi ingratitud el hielo frío
 secó las llagas de tus plantas puras!</p><p class="verso">¡Cuántas veces el ángel me decía:
 «Alma, asómate ahora a la ventana,
-verás con cuánto amor llamar porfía»!</p><p class="verso">¡Y cuántas, hermosura soberana,
+verás con cuánto amor llamar porfía»!</p><div class="pg">26</div></div></label>
+<label class="leaf" for="h14" style="z-index:27"><div class="face "><p class="sigue">(sigue) ¿Qué tengo yo, que mi amistad procuras?</p><p class="verso">¡Y cuántas, hermosura soberana,
 «Mañana le abriremos», respondía,
-para lo mismo responder mañana!</p><div class="pg">25</div></div><div class="face back "><p class="sigue">(sigue) ¿Qué tengo yo, que mi amistad procuras?</p><p class="glosa"><b>Palabras:</b> <em>procuras</em>: buscas · <em>entrañas</em>: el corazón, lo de adentro · <em>desvarío</em>: locura, error · <em>ingratitud</em>: no agradecer · <em>plantas</em>: las plantas de los pies · <em>porfía</em>: insiste · <em>soberana</em>: la más alta, de rey.</p><p class="nota">Jesús golpea la puerta del alma todas las noches, y el alma siempre dice "mañana". Un soneto tiene 14 versos: dos estrofas de cuatro y dos de tres.</p><div class="pg">26</div></div></label>
-<label class="leaf" for="h14" style="z-index:26"><div class="face "><p class="tag">Francisco de Quevedo · soneto burlesco</p><h4 class="t">A una nariz</h4><p class="verso">Érase un hombre a una nariz pegado,
+para lo mismo responder mañana!</p><p class="glosa"><b>Palabras:</b> <em>procuras</em>: buscas · <em>entrañas</em>: el corazón, lo de adentro · <em>desvarío</em>: locura, error · <em>ingratitud</em>: no agradecer · <em>plantas</em>: las plantas de los pies · <em>porfía</em>: insiste · <em>soberana</em>: la más alta, de rey.</p><p class="nota">Jesús golpea la puerta del alma todas las noches, y el alma siempre dice "mañana". Un soneto tiene 14 versos: dos estrofas de cuatro y dos de tres.</p><div class="pg">27</div></div><div class="face back "><p class="tag">Francisco de Quevedo · soneto burlesco</p><h4 class="t">A una nariz</h4><p class="verso">Érase un hombre a una nariz pegado,
 érase una nariz superlativa,
 érase una nariz sayón y escriba,
 érase un peje espada muy barbado.</p><p class="verso">Era un reloj de sol mal encarado,
@@ -300,35 +301,36 @@ para lo mismo responder mañana!</p><div class="pg">25</div></div><div class="fa
 érase un elefante boca arriba,
 era Ovidio Nasón más narizado.</p><p class="verso">Érase un espolón de una galera,
 érase una pirámide de Egipto,
-las doce tribus de narices era.</p><p class="verso">Érase un naricísimo infinito,
+las doce tribus de narices era.</p><div class="pg">28</div></div></label>
+<label class="leaf" for="h15" style="z-index:26"><div class="face "><p class="sigue">(sigue) A una nariz</p><p class="verso">Érase un naricísimo infinito,
 muchísimo nariz, nariz tan fiera,
-que en la cara de Anás fuera delito.</p><div class="pg">27</div></div><div class="face back "><p class="sigue">(sigue) A una nariz</p><p class="glosa"><b>Palabras:</b> <em>superlativa</em>: la más grande de todas · <em>sayón</em>: verdugo · <em>escriba</em>: escribano, sabio de la Ley · <em>peje espada</em>: pez espada · <em>reloj de sol</em>: la nariz hace de aguja que da sombra · <em>alquitara</em>: alambique, aparato con un caño largo · <em>Ovidio Nasón</em>: poeta romano cuyo apellido suena a "narizón" · <em>espolón de una galera</em>: la punta que sobresale en la proa del barco.</p><p class="nota">Catorce comparaciones para una sola nariz: cada verso es una imagen más exagerada que la anterior. Juego: que cada chico invente un verso nuevo que empiece con «Érase...». Para el maestro: el último verso es una burla sobre Anás, propia de la época, que conviene explicar o dejar de lado.</p><div class="pg">28</div></div></label>
-<label class="leaf" for="h15" style="z-index:25"><div class="face sep"><div class="divisor"><h3>Poesías americanas</h3><p>De nuestra América, lo de gran valor.</p><div class="orn">✎</div></div></div><div class="face back "><p class="tag">De América · José Martí</p><h4 class="t">Cultivo una rosa blanca</h4><p class="memo">★ para memorizar</p><p class="verso">Cultivo una rosa blanca
+que en la cara de Anás fuera delito.</p><p class="glosa"><b>Palabras:</b> <em>superlativa</em>: la más grande de todas · <em>sayón</em>: verdugo · <em>escriba</em>: escribano, sabio de la Ley · <em>peje espada</em>: pez espada · <em>reloj de sol</em>: la nariz hace de aguja que da sombra · <em>alquitara</em>: alambique, aparato con un caño largo · <em>Ovidio Nasón</em>: poeta romano cuyo apellido suena a "narizón" · <em>espolón de una galera</em>: la punta que sobresale en la proa del barco.</p><div class="pg">29</div></div><div class="face back "><p class="sigue">(sigue) A una nariz</p><p class="nota">Catorce comparaciones para una sola nariz: cada verso es una imagen más exagerada que la anterior. Juego: que cada chico invente un verso nuevo que empiece con «Érase...». Para el maestro: el último verso es una burla sobre Anás, propia de la época, que conviene explicar o dejar de lado.</p><div class="pg">30</div></div></label>
+<label class="leaf" for="h16" style="z-index:25"><div class="face sep"><div class="divisor"><h3>Poesías americanas</h3><p>De nuestra América, lo de gran valor.</p><div class="orn">✎</div></div></div><div class="face back "><p class="tag">De América · José Martí</p><h4 class="t">Cultivo una rosa blanca</h4><p class="memo">★ para memorizar</p><p class="verso">Cultivo una rosa blanca
 en junio como en enero
 para el amigo sincero
 que me da su mano franca.</p><p class="verso">Y para el cruel que me arranca
 el corazón con que vivo,
 cardo ni ortiga cultivo:
-cultivo la rosa blanca.</p><p class="glosa"><b>Palabras:</b> <em>franca</em>: abierta, sincera · <em>cardo</em> y <em>ortiga</em>: plantas que pinchan o arden.</p><p class="nota">Un poema sobre perdonar: al amigo y al enemigo, la misma rosa.</p><div class="pg">30</div></div></label>
-<label class="leaf" for="h16" style="z-index:24"><div class="face "><p class="tag">José Hernández · Martín Fierro (1872)</p><h4 class="t">El comienzo</h4><p class="verso">Aquí me pongo a cantar
+cultivo la rosa blanca.</p><p class="glosa"><b>Palabras:</b> <em>franca</em>: abierta, sincera · <em>cardo</em> y <em>ortiga</em>: plantas que pinchan o arden.</p><p class="nota">Un poema sobre perdonar: al amigo y al enemigo, la misma rosa.</p><div class="pg">32</div></div></label>
+<label class="leaf" for="h17" style="z-index:24"><div class="face "><p class="tag">José Hernández · Martín Fierro (1872)</p><h4 class="t">El comienzo</h4><p class="verso">Aquí me pongo a cantar
 al compás de la vigüela,
 que el hombre que lo desvela
 una pena estrordinaria,
 como la ave solitaria
-con el cantar se consuela.</p><p class="nota">Hernández escribe como hablaba el gaucho: "vigüela" por vihuela (guitarra) y "estrordinaria" por extraordinaria.</p><div class="pg">31</div></div><div class="face back "><p class="tag">Martín Fierro · consejos a sus hijos</p><h4 class="t">Los hermanos sean unidos</h4><p class="memo">★ para memorizar</p><p class="verso">Los hermanos sean unidos,
+con el cantar se consuela.</p><p class="nota">Hernández escribe como hablaba el gaucho: "vigüela" por vihuela (guitarra) y "estrordinaria" por extraordinaria.</p><div class="pg">33</div></div><div class="face back "><p class="tag">Martín Fierro · consejos a sus hijos</p><h4 class="t">Los hermanos sean unidos</h4><p class="memo">★ para memorizar</p><p class="verso">Los hermanos sean unidos,
 porque esa es la ley primera;
 tengan unión verdadera
 en cualquier tiempo que sea,
 porque si entre ellos pelean
-los devoran los de ajuera.</p><div class="pg">32</div></div></label>
-<label class="leaf" for="h17" style="z-index:23"><div class="face "><p class="tag">Rubén Darío · Cantos de vida y esperanza (1905)</p><h4 class="t">A Roosevelt</h4><p class="verso">¡Es con voz de la Biblia, o verso de Walt Whitman,
+los devoran los de ajuera.</p><div class="pg">34</div></div></label>
+<label class="leaf" for="h18" style="z-index:23"><div class="face "><p class="tag">Rubén Darío · Cantos de vida y esperanza (1905)</p><h4 class="t">A Roosevelt</h4><p class="verso">¡Es con voz de la Biblia, o verso de Walt Whitman,
 que habría de llegar hasta ti, Cazador!
 ¡Primitivo y moderno, sencillo y complicado,
 con un algo de Washington y cuatro de Nemrod!
 Eres los Estados Unidos,
 eres el futuro invasor
 de la América ingenua que tiene sangre indígena,
-que aún reza a Jesucristo y aún habla en español.</p><div class="pg">33</div></div><div class="face back "><p class="sigue">(sigue) A Roosevelt</p><p class="verso">Eres soberbio y fuerte ejemplar de tu raza;
+que aún reza a Jesucristo y aún habla en español.</p><div class="pg">35</div></div><div class="face back "><p class="sigue">(sigue) A Roosevelt</p><p class="verso">Eres soberbio y fuerte ejemplar de tu raza;
 eres culto, eres hábil; te opones a Tolstoy.
 Y domando caballos, o asesinando tigres,
 eres un Alejandro-Nabucodonosor.
@@ -338,8 +340,8 @@ Crees que la vida es incendio,
 que el progreso es erupción;
 en donde pones la bala
 el porvenir pones.
-No.</p><div class="pg">34</div></div></label>
-<label class="leaf" for="h18" style="z-index:22"><div class="face "><p class="sigue">(sigue) A Roosevelt</p><p class="verso">Los Estados Unidos son potentes y grandes.
+No.</p><div class="pg">36</div></div></label>
+<label class="leaf" for="h19" style="z-index:22"><div class="face "><p class="sigue">(sigue) A Roosevelt</p><p class="verso">Los Estados Unidos son potentes y grandes.
 Cuando ellos se estremecen hay un hondo temblor
 que pasa por las vértebras enormes de los Andes.
 Si clamáis, se oye como el rugir del león.
@@ -348,7 +350,7 @@ Ya Hugo a Grant le dijo: «Las estrellas son vuestras».
 y la estrella chilena se levanta...) Sois ricos.
 Juntáis al culto de Hércules el culto de Mammón;
 y alumbrando el camino de la fácil conquista,
-la Libertad levanta su antorcha en Nueva York.</p><div class="pg">35</div></div><div class="face back "><p class="sigue">(sigue) A Roosevelt</p><p class="verso">Mas la América nuestra, que tenía poetas
+la Libertad levanta su antorcha en Nueva York.</p><div class="pg">37</div></div><div class="face back "><p class="sigue">(sigue) A Roosevelt</p><p class="verso">Mas la América nuestra, que tenía poetas
 desde los viejos tiempos de Netzahualcoyotl,
 que ha guardado las huellas de los pies del gran Baco,
 que el alfabeto pánico en un tiempo aprendió;
@@ -368,12 +370,12 @@ Tened cuidado. ¡Vive la América española!
 Hay mil cachorros sueltos del León Español.
 Se necesitaría, Roosevelt, ser Dios mismo,
 el Riflero terrible y el fuerte Cazador,
-para poder tenernos en vuestras férreas garras.</p><div class="pg">36</div></div></label>
-<label class="leaf" for="h19" style="z-index:21"><div class="face "><p class="sigue">(sigue) A Roosevelt</p><p class="verso">Y, pues contáis con todo, falta una cosa: ¡Dios!</p><p class="nota">Darío le habla al presidente de los Estados Unidos, Theodore Roosevelt, y defiende a la América que reza y habla en español: los "cachorros sueltos del León Español".</p><div class="pg">37</div></div><div class="face back sep"><div class="divisor"><h3>Canciones</h3><p>Villancicos, cantares de ronda y de cuna.</p><div class="orn">✎</div></div></div></label>
-<label class="leaf" for="h20" style="z-index:20"><div class="face "><p class="tag">Lope de Vega · villancico</p><h4 class="t">Las pajas del pesebre</h4><p class="memo">★ para memorizar</p><p class="verso">Las pajas del pesebre,
+para poder tenernos en vuestras férreas garras.</p><div class="pg">38</div></div></label>
+<label class="leaf" for="h20" style="z-index:21"><div class="face "><p class="sigue">(sigue) A Roosevelt</p><p class="verso">Y, pues contáis con todo, falta una cosa: ¡Dios!</p><p class="nota">Darío le habla al presidente de los Estados Unidos, Theodore Roosevelt, y defiende a la América que reza y habla en español: los "cachorros sueltos del León Español".</p><div class="pg">39</div></div><div class="face back sep"><div class="divisor"><h3>Canciones</h3><p>Villancicos, cantares de ronda y de cuna.</p><div class="orn">✎</div></div></div></label>
+<label class="leaf" for="h21" style="z-index:20"><div class="face "><p class="tag">Lope de Vega · villancico</p><h4 class="t">Las pajas del pesebre</h4><p class="memo">★ para memorizar</p><p class="verso">Las pajas del pesebre,
 niño de Belén,
 hoy son flores y rosas,
-mañana serán hiel.</p><p class="glosa"><b>Palabras:</b> <em>pesebre</em>: el lugar donde comen los animales, la cuna de Jesús · <em>hiel</em>: algo muy amargo; le dieron hiel a Jesús en la cruz.</p><p class="nota">Cuatro versos que unen la Navidad con la Pasión.</p><div class="pg">39</div></div><div class="face back "><p class="tag">Villancico tradicional</p><h4 class="t">Los peces en el río</h4><p class="verso">La Virgen se está peinando
+mañana serán hiel.</p><p class="glosa"><b>Palabras:</b> <em>pesebre</em>: el lugar donde comen los animales, la cuna de Jesús · <em>hiel</em>: algo muy amargo; le dieron hiel a Jesús en la cruz.</p><p class="nota">Cuatro versos que unen la Navidad con la Pasión.</p><div class="pg">41</div></div><div class="face back "><p class="tag">Villancico tradicional</p><h4 class="t">Los peces en el río</h4><p class="verso">La Virgen se está peinando
 entre cortina y cortina,
 los cabellos son de oro
 y el peine de plata fina.</p><p class="verso">Pero mira cómo beben
@@ -383,13 +385,13 @@ por ver a Dios nacido.
 Beben y beben
 y vuelven a beber,
 los peces en el río
-por ver a Dios nacer.</p><div class="pg">40</div></div></label>
-<label class="leaf" for="h21" style="z-index:19"><div class="face "><p class="tag">Tradicional</p><h4 class="t">Cantares de ronda y de cuna</h4><p class="verso">Arroz con leche, me quiero casar
+por ver a Dios nacer.</p><div class="pg">42</div></div></label>
+<label class="leaf" for="h22" style="z-index:19"><div class="face "><p class="tag">Tradicional</p><h4 class="t">Cantares de ronda y de cuna</h4><p class="verso">Arroz con leche, me quiero casar
 con una señorita de San Nicolás,
 que sepa coser, que sepa bordar,
 que sepa abrir la puerta para ir a jugar.</p><p class="verso">Cuatro esquinitas tiene mi cama,
-cuatro angelitos que me la guardan.</p><div class="pg">41</div></div><div class="face back sep"><div class="divisor"><h3>Fábulas</h3><p>Iriarte y Samaniego.</p><div class="orn">✎</div></div></div></label>
-<label class="leaf" for="h22" style="z-index:18"><div class="face "><p class="tag">Tomás de Iriarte</p><h4 class="t">El burro flautista</h4><p class="verso">Esta fabulilla,
+cuatro angelitos que me la guardan.</p><div class="pg">43</div></div><div class="face back sep"><div class="divisor"><h3>Fábulas</h3><p>Iriarte y Samaniego.</p><div class="orn">✎</div></div></div></label>
+<label class="leaf" for="h23" style="z-index:18"><div class="face "><p class="tag">Tomás de Iriarte</p><h4 class="t">El burro flautista</h4><p class="verso">Esta fabulilla,
 salga bien o mal,
 me ha ocurrido ahora
 por casualidad.</p><p class="verso">Cerca de unos prados
@@ -398,7 +400,7 @@ pasaba un borrico
 por casualidad.</p><p class="verso">Una flauta en ellos
 halló, que un zagal
 se dejó olvidada
-por casualidad.</p><div class="pg">43</div></div><div class="face back "><p class="sigue">(sigue) El burro flautista</p><p class="verso">Acercose a olerla
+por casualidad.</p><div class="pg">45</div></div><div class="face back "><p class="sigue">(sigue) El burro flautista</p><p class="verso">Acercose a olerla
 el dicho animal,
 y dio un resoplido
 por casualidad.</p><p class="verso">En la flauta el aire
@@ -407,11 +409,11 @@ y sonó la flauta
 por casualidad.</p><p class="verso">«¡Oh!», dijo el borrico,
 «¡qué bien sé tocar!
 ¡Y dirán que es mala
-la música asnal!»</p><p class="verso">Sin reglas del arte,
+la música asnal!»</p><div class="pg">46</div></div></label>
+<label class="leaf" for="h24" style="z-index:17"><div class="face "><p class="sigue">(sigue) El burro flautista</p><p class="verso">Sin reglas del arte,
 borriquitos hay
 que una vez aciertan
-por casualidad.</p><div class="pg">44</div></div></label>
-<label class="leaf" for="h23" style="z-index:17"><div class="face "><p class="sigue">(sigue) El burro flautista</p><p class="virtud"><b>Virtud:</b> humildad y prudencia. Acertar una vez no es saber; el arte se aprende con trabajo.</p><div class="pg">45</div></div><div class="face back "><p class="tag">Tomás de Iriarte</p><h4 class="t">Los dos conejos</h4><p class="verso">Por entre unas matas,
+por casualidad.</p><p class="virtud"><b>Virtud:</b> humildad y prudencia. Acertar una vez no es saber; el arte se aprende con trabajo.</p><div class="pg">47</div></div><div class="face back "><p class="tag">Tomás de Iriarte</p><h4 class="t">Los dos conejos</h4><p class="verso">Por entre unas matas,
 seguido de perros,
 no diré corría,
 volaba un conejo.</p><p class="verso">De su madriguera
@@ -420,8 +422,8 @@ y le dijo: «Tente,
 amigo, ¿qué es esto?».</p><p class="verso">«¿Qué ha de ser?», responde;
 «sin aliento llego...;
 dos pícaros galgos
-me vienen siguiendo».</p><div class="pg">46</div></div></label>
-<label class="leaf" for="h24" style="z-index:16"><div class="face "><p class="sigue">(sigue) Los dos conejos</p><p class="verso">«Sí», replica el otro,
+me vienen siguiendo».</p><div class="pg">48</div></div></label>
+<label class="leaf" for="h25" style="z-index:16"><div class="face "><p class="sigue">(sigue) Los dos conejos</p><p class="verso">«Sí», replica el otro,
 «por allí los veo,
 pero no son galgos».
 «¿Pues qué son?». «Podencos».</p><p class="verso">«¿Qué? ¿Podencos dices?
@@ -430,14 +432,14 @@ Galgos y muy galgos;
 bien vistos los tengo».</p><p class="verso">«Son podencos, vaya,
 que no entiendes de eso».
 «Son galgos, te digo».
-«Digo que podencos».</p><p class="verso">En esta disputa
+«Digo que podencos».</p><div class="pg">49</div></div><div class="face back "><p class="sigue">(sigue) Los dos conejos</p><p class="verso">En esta disputa
 llegando los perros,
 pillan descuidados
-a mis dos conejos.</p><div class="pg">47</div></div><div class="face back "><p class="sigue">(sigue) Los dos conejos</p><p class="verso">Los que por cuestiones
+a mis dos conejos.</p><p class="verso">Los que por cuestiones
 de poco momento
 dejan lo que importa,
-llévense este ejemplo.</p><p class="virtud"><b>Virtud:</b> prudencia. Saber qué es lo importante en cada momento.</p><div class="pg">48</div></div></label>
-<label class="leaf" for="h25" style="z-index:15"><div class="face "><p class="tag">Félix María de Samaniego</p><h4 class="t">La zorra y las uvas</h4><p class="verso">Es voz común que a más del mediodía,
+llévense este ejemplo.</p><p class="virtud"><b>Virtud:</b> prudencia. Saber qué es lo importante en cada momento.</p><div class="pg">50</div></div></label>
+<label class="leaf" for="h26" style="z-index:15"><div class="face "><p class="tag">Félix María de Samaniego</p><h4 class="t">La zorra y las uvas</h4><p class="verso">Es voz común que a más del mediodía,
 en ayunas la zorra iba cazando;
 halla una parra, quédase mirando
 de la alta vid el fruto que pendía.</p><p class="verso">Causábale mil ansias y congojas
@@ -446,11 +448,11 @@ al mirar a sus dientes en la parra
 negras, maduras y entre verdes hojas.</p><p class="verso">Miró, saltó y anduvo en probaduras;
 pero vio el imposible ya de fijo.
 Entonces fue cuando la zorra dijo:
-«¡No las quiero comer! ¡No están maduras!».</p><div class="pg">49</div></div><div class="face back "><p class="sigue">(sigue) La zorra y las uvas</p><p class="verso">No por eso te muestres impaciente,
+«¡No las quiero comer! ¡No están maduras!».</p><div class="pg">51</div></div><div class="face back "><p class="sigue">(sigue) La zorra y las uvas</p><p class="verso">No por eso te muestres impaciente,
 si se te frustra, Fabio, algún intento;
 aplica bien el cuento,
-y di: ¡No están maduras!, frecuentemente.</p><p class="virtud"><b>Virtud:</b> templanza y humildad. Aceptar con paz lo que no se puede alcanzar.</p><div class="pg">50</div></div></label>
-<label class="leaf" for="h26" style="z-index:14"><div class="face "><p class="tag">Tomás de Iriarte</p><h4 class="t">El oso, la mona y el cerdo</h4><p class="verso">Un oso, con que la vida
+y di: ¡No están maduras!, frecuentemente.</p><p class="virtud"><b>Virtud:</b> templanza y humildad. Aceptar con paz lo que no se puede alcanzar.</p><div class="pg">52</div></div></label>
+<label class="leaf" for="h27" style="z-index:14"><div class="face "><p class="tag">Tomás de Iriarte</p><h4 class="t">El oso, la mona y el cerdo</h4><p class="verso">Un oso, con que la vida
 ganaba un piamontés,
 la no muy bien aprendida
 danza ensayaba en dos pies.</p><p class="verso">Queriendo hacer de persona,
@@ -459,7 +461,7 @@ Era perita la mona,
 y respondiole: «Muy mal».</p><p class="verso">«Yo creo», replicó el oso,
 «que me haces poco favor.
 ¡Pues qué! ¿Mi aire no es garboso?
-¿No hago el paso con primor?».</p><div class="pg">51</div></div><div class="face back "><p class="sigue">(sigue) El oso, la mona y el cerdo</p><p class="verso">Estaba el cerdo presente,
+¿No hago el paso con primor?».</p><div class="pg">53</div></div><div class="face back "><p class="sigue">(sigue) El oso, la mona y el cerdo</p><p class="verso">Estaba el cerdo presente,
 y dijo: «¡Bravo! ¡Bien va!
 Bailarín más excelente
 no se ha visto ni verá».</p><p class="verso">Echó el oso, al oír esto,
@@ -468,46 +470,46 @@ y con ademán modesto
 hubo de exclamar así:</p><p class="verso">«Cuando me desaprobaba
 la mona, llegué a dudar;
 mas ya que el cerdo me alaba,
-muy mal debo de bailar».</p><p class="verso">Guarde para su regalo
+muy mal debo de bailar».</p><div class="pg">54</div></div></label>
+<label class="leaf" for="h28" style="z-index:13"><div class="face "><p class="sigue">(sigue) El oso, la mona y el cerdo</p><p class="verso">Guarde para su regalo
 esta sentencia el autor:
 si el sabio no aprueba, ¡malo!
-si el necio aplaude, ¡peor!</p><div class="pg">52</div></div></label>
-<label class="leaf" for="h27" style="z-index:13"><div class="face "><p class="sigue">(sigue) El oso, la mona y el cerdo</p><p class="glosa"><b>Palabras:</b> <em>piamontés</em>: hombre del Piamonte, en Italia, que ganaba su vida mostrando al oso · <em>perita</em>: que sabe mucho, experta · <em>garboso</em>: elegante · <em>primor</em>: delicadeza, arte · <em>ademán</em>: gesto · <em>necio</em>: tonto, el que no sabe.</p><p class="virtud"><b>Virtud:</b> prudencia y humildad. Escuchar al que sabe, aunque diga lo que no queremos oír.</p><div class="pg">53</div></div><div class="face back sep"><div class="divisor"><h3>Refranes y adivinanzas</h3><p>El saber del pueblo.</p><div class="orn">✎</div></div></div></label>
-<label class="leaf" for="h28" style="z-index:12"><div class="face "><h4 class="t">Refranes para pensar y para reír</h4><p class="prosa"><b>Del trabajo y el esfuerzo</b></p><p class="ref">• A quien madruga, Dios le ayuda.</p><p class="ref">• No por mucho madrugar amanece más temprano.</p><p class="ref">• A Dios rogando y con el mazo dando.</p><p class="ref">• Camarón que se duerme se lo lleva la corriente.</p><p class="ref">• Poco a poco se va lejos.</p><p class="ref">• El que mucho abarca poco aprieta.</p><p class="ref">• Del dicho al hecho hay mucho trecho.</p><p class="prosa"><b>Del hablar y el callar</b></p><p class="ref">• En boca cerrada no entran moscas.</p><p class="ref">• Perro que ladra no muerde.</p><p class="ref">• Antes se pilla al mentiroso que al cojo.</p><p class="ref">• Mucho ruido y pocas nueces.</p><div class="pg">55</div></div><div class="face back "><p class="sigue">(sigue) Refranes para pensar y para reír</p><p class="ref">• Al pan, pan, y al vino, vino.</p><p class="ref">• Cuando el río suena, piedras trae.</p><p class="prosa"><b>De los amigos y la bondad</b></p><p class="ref">• Dime con quién andas y te diré quién eres.</p><p class="ref">• El que a buen árbol se arrima, buena sombra le cobija.</p><p class="ref">• Haz bien y no mires a quién.</p><p class="ref">• Cada oveja con su pareja.</p><p class="ref">• A caballo regalado no se le miran los dientes.</p><p class="prosa"><b>De la prudencia y las apariencias</b></p><p class="ref">• No es oro todo lo que reluce.</p><p class="ref">• El hábito no hace al monje.</p><p class="ref">• Más vale pájaro en mano que cien volando.</p><p class="ref">• Agua que no has de beber, déjala correr.</p><div class="pg">56</div></div></label>
-<label class="leaf" for="h29" style="z-index:11"><div class="face "><p class="sigue">(sigue) Refranes para pensar y para reír</p><p class="ref">• Zapatero, a tus zapatos.</p><p class="ref">• Gato con guantes no caza ratones.</p><p class="ref">• Más vale tarde que nunca.</p><p class="ref">• No hay mal que por bien no venga.</p><p class="ref">• Barriga llena, corazón contento.</p><p class="nota">Juegos: 1) Leer la primera mitad y que la clase complete el refrán. 2) Dibujar un refrán al pie de la letra (un gato con guantes, un camarón dormido) y después explicar qué quiere decir de verdad. 3) Contar una situación del recreo en la que vendría bien.</p><div class="pg">57</div></div><div class="face back "><h4 class="t">Adivinanzas</h4><p class="verso">Oro parece,
+si el necio aplaude, ¡peor!</p><p class="glosa"><b>Palabras:</b> <em>piamontés</em>: hombre del Piamonte, en Italia, que ganaba su vida mostrando al oso · <em>perita</em>: que sabe mucho, experta · <em>garboso</em>: elegante · <em>primor</em>: delicadeza, arte · <em>ademán</em>: gesto · <em>necio</em>: tonto, el que no sabe.</p><p class="virtud"><b>Virtud:</b> prudencia y humildad. Escuchar al que sabe, aunque diga lo que no queremos oír.</p><div class="pg">55</div></div><div class="face back sep"><div class="divisor"><h3>Refranes y adivinanzas</h3><p>El saber del pueblo.</p><div class="orn">✎</div></div></div></label>
+<label class="leaf" for="h29" style="z-index:12"><div class="face "><h4 class="t">Refranes para pensar y para reír</h4><p class="prosa"><b>Del trabajo y el esfuerzo</b></p><p class="ref">• A quien madruga, Dios le ayuda.</p><p class="ref">• No por mucho madrugar amanece más temprano.</p><p class="ref">• A Dios rogando y con el mazo dando.</p><p class="ref">• Camarón que se duerme se lo lleva la corriente.</p><p class="ref">• Poco a poco se va lejos.</p><p class="ref">• El que mucho abarca poco aprieta.</p><p class="ref">• Del dicho al hecho hay mucho trecho.</p><p class="prosa"><b>Del hablar y el callar</b></p><p class="ref">• En boca cerrada no entran moscas.</p><p class="ref">• Perro que ladra no muerde.</p><p class="ref">• Antes se pilla al mentiroso que al cojo.</p><div class="pg">57</div></div><div class="face back "><p class="sigue">(sigue) Refranes para pensar y para reír</p><p class="ref">• Mucho ruido y pocas nueces.</p><p class="ref">• Al pan, pan, y al vino, vino.</p><p class="ref">• Cuando el río suena, piedras trae.</p><p class="prosa"><b>De los amigos y la bondad</b></p><p class="ref">• Dime con quién andas y te diré quién eres.</p><p class="ref">• El que a buen árbol se arrima, buena sombra le cobija.</p><p class="ref">• Haz bien y no mires a quién.</p><p class="ref">• Cada oveja con su pareja.</p><p class="ref">• A caballo regalado no se le miran los dientes.</p><p class="prosa"><b>De la prudencia y las apariencias</b></p><p class="ref">• No es oro todo lo que reluce.</p><p class="ref">• El hábito no hace al monje.</p><p class="ref">• Más vale pájaro en mano que cien volando.</p><div class="pg">58</div></div></label>
+<label class="leaf" for="h30" style="z-index:11"><div class="face "><p class="sigue">(sigue) Refranes para pensar y para reír</p><p class="ref">• Agua que no has de beber, déjala correr.</p><p class="ref">• Zapatero, a tus zapatos.</p><p class="ref">• Gato con guantes no caza ratones.</p><p class="ref">• Más vale tarde que nunca.</p><p class="ref">• No hay mal que por bien no venga.</p><p class="ref">• Barriga llena, corazón contento.</p><p class="nota">Juegos: 1) Leer la primera mitad y que la clase complete el refrán. 2) Dibujar un refrán al pie de la letra (un gato con guantes, un camarón dormido) y después explicar qué quiere decir de verdad. 3) Contar una situación del recreo en la que vendría bien.</p><div class="pg">59</div></div><div class="face back "><h4 class="t">Adivinanzas</h4><p class="verso">Oro parece,
 plata no es;
 el que no lo adivine
 bien tonto es.</p><p class="resp">(El plátano (la banana))</p><p class="verso">Blanco por dentro,
 verde por fuera;
 si quieres que te lo diga,
-espera.</p><p class="resp">(La pera)</p><p class="verso">Tiene dientes
+espera.</p><p class="resp">(La pera)</p><div class="pg">60</div></div></label>
+<label class="leaf" for="h31" style="z-index:10"><div class="face "><p class="sigue">(sigue) Adivinanzas</p><p class="verso">Tiene dientes
 y no come,
 tiene barbas
-y no es hombre.</p><p class="resp">(El ajo)</p><div class="pg">58</div></div></label>
-<label class="leaf" for="h30" style="z-index:10"><div class="face "><p class="sigue">(sigue) Adivinanzas</p><p class="verso">Agua pasa por mi casa,
+y no es hombre.</p><p class="resp">(El ajo)</p><p class="verso">Agua pasa por mi casa,
 cate de mi corazón;
 el que no lo adivine
 es un burro cabezón.</p><p class="resp">(El aguacate (la palta))</p><p class="verso">Una señorita
 muy aseñorada,
 siempre va en coche
-y siempre está mojada.</p><p class="resp">(La lengua)</p><p class="verso">Vuela sin alas,
+y siempre está mojada.</p><p class="resp">(La lengua)</p><div class="pg">61</div></div><div class="face back "><p class="sigue">(sigue) Adivinanzas</p><p class="verso">Vuela sin alas,
 silba sin boca,
 pega sin manos
-y no se toca.</p><p class="resp">(El viento)</p><div class="pg">59</div></div><div class="face back sep"><div class="divisor"><h3>Leyendas</h3><p>De la Reconquista, de la evangelización y de nuestra tierra.</p><div class="orn">✎</div></div></div></label>
-<label class="leaf" for="h31" style="z-index:9"><div class="face "><p class="tag">Reconquista · año 722</p><h4 class="t">Pelayo y la cueva de Covadonga</h4><p class="prosa">Cuando los moros ya dominaban casi toda España, un pequeño grupo de cristianos se refugió en las montañas de Asturias. Los guiaba Pelayo. Eran pocos y estaban cansados, pero no querían rendirse. Se escondieron en una cueva, en lo alto de un monte, donde rezaban a la Virgen.</p><p class="prosa">Llegó un gran ejército a buscarlos. Cuenta la leyenda que las flechas y piedras que lanzaban contra la cueva se volvían en el aire y caían sobre los mismos atacantes, y que el monte se desmoronó sobre ellos. Los cristianos vencieron, y allí empezó la Reconquista, que duró casi ochocientos años. Hoy en esa cueva se venera a la Virgen de Covadonga.</p><div class="pg">61</div></div><div class="face back "><p class="sigue">(sigue) Pelayo y la cueva de Covadonga</p><p class="virtud"><b>Virtud:</b> fortaleza. Pocos y cansados, no se rinden y confían en Dios.</p><div class="pg">62</div></div></label>
-<label class="leaf" for="h32" style="z-index:8"><div class="face "><p class="tag">Reconquista · leyenda</p><h4 class="t">Santiago en la batalla de Clavijo</h4><p class="prosa">Dice la leyenda que el rey Ramiro de Asturias se negó a pagar un tributo injusto a los moros. Hubo batalla, y la primera jornada fue muy dura para los cristianos. Esa noche, el rey soñó con el apóstol Santiago, que le prometió ayuda.</p><p class="prosa">Al día siguiente, en medio del combate, apareció un jinete en un caballo blanco, con una bandera blanca y una cruz roja. Los soldados gritaron "¡Santiago!" y recobraron el ánimo. Desde entonces, "¡Santiago y cierra, España!" fue el grito de los soldados españoles, y Santiago es el patrono de España.</p><div class="pg">63</div></div><div class="face back "><p class="sigue">(sigue) Santiago en la batalla de Clavijo</p><p class="virtud"><b>Virtud:</b> justicia y fortaleza. El rey no acepta pagar lo injusto, aunque le cueste la batalla.</p><div class="pg">64</div></div></label>
-<label class="leaf" for="h33" style="z-index:7"><div class="face "><p class="tag">Evangelización de América · Paraguay</p><h4 class="t">La Virgen de Caacupé</h4><p class="prosa">En los tiempos de las misiones vivía un indio guaraní llamado José, que tallaba madera. Un día, en el monte, se encontró con un grupo de enemigos que querían matarlo. José se escondió detrás de un árbol muy grande y le rezó a la Virgen: "Si me salvás, te haré una imagen con la madera de este mismo árbol".</p><p class="prosa">Los enemigos pasaron a su lado y no lo vieron. José cumplió su promesa y talló dos imágenes de la Virgen. Con el tiempo, una de ellas llegó a Caacupé, donde todos los 8 de diciembre miles de paraguayos caminan para visitarla. El nombre viene del guaraní <em>ka'aguy kupe</em>: "detrás del monte".</p><div class="pg">65</div></div><div class="face back "><p class="sigue">(sigue) La Virgen de Caacupé</p><p class="virtud"><b>Virtud:</b> fidelidad a la palabra dada. José promete y cumple.</p><div class="pg">66</div></div></label>
-<label class="leaf" for="h34" style="z-index:6"><div class="face "><p class="tag">Evangelización de América · Paraguay</p><h4 class="t">El corazón que habló</h4><p class="prosa">El padre Roque González, nacido en Asunción, fundó pueblos donde los guaraníes vivían juntos, aprendían la fe y trabajaban la tierra. En 1628, mientras colgaba una campana en la nueva misión de Caaró, unos hombres que no querían a los misioneros lo atacaron y lo mataron.</p><p class="prosa">Cuenta la tradición que, cuando quisieron quemar su cuerpo, el corazón no se quemó, y desde el fuego se oyó la voz del padre Roque: "Aunque me maten, no muero, porque mi alma va al cielo". Ese corazón se guarda hoy en Asunción, como un tesoro.</p><div class="pg">67</div></div><div class="face back "><p class="sigue">(sigue) El corazón que habló</p><p class="virtud"><b>Virtud:</b> fortaleza. Da la vida por anunciar a Cristo.</p><div class="pg">68</div></div></label>
-<label class="leaf" for="h35" style="z-index:5"><div class="face "><p class="tag">Leyenda guaraní</p><h4 class="t">Yarí y la yerba mate</h4><p class="prosa">Un anciano guaraní vivía en la selva con su hija Yarí. Una tarde llegó un viajero cansado y con hambre. Aunque eran pobres, padre e hija le dieron lo mejor que tenían: comida, agua y un lugar para dormir.</p><p class="prosa">El viajero era un enviado de Tupã. Para premiar su bondad, hizo nacer una planta nueva: la yerba mate. Le enseñó al anciano a preparar con sus hojas una bebida que da fuerza y compañía, y a Yarí la hizo dueña y cuidadora de la planta para siempre. Por eso, cuando compartimos el mate, compartimos también la hospitalidad.</p><div class="pg">69</div></div><div class="face back "><p class="sigue">(sigue) Yarí y la yerba mate</p><p class="virtud"><b>Virtud:</b> generosidad. Dan lo mejor que tienen, aunque son pobres.</p><div class="pg">70</div></div></label>
-<label class="leaf" for="h36" style="z-index:4"><div class="face sep"><div class="divisor"><h3>Vidas de santos y próceres</h3><p>Ejemplos de fe, coraje y amor a la patria.</p><div class="orn">✎</div></div></div><div class="face back "><p class="tag">Santo · Paraguay (1576–1628)</p><h4 class="t">San Roque González de Santa Cruz</h4><p class="prosa">Nació en Asunción, hijo de una familia importante, pero eligió ser sacerdote jesuita. Aprendió muy bien el guaraní y recorrió ríos y selvas para fundar reducciones: pueblos donde los guaraníes vivían en paz, con escuela, iglesia, música y trabajo. Murió mártir en Caaró en 1628. Es el primer santo nacido en el Paraguay: lo canonizó el papa Juan Pablo II en Asunción, en 1988.</p><p class="virtud"><b>Virtud:</b> fortaleza y caridad.</p><div class="pg">72</div></div></label>
-<label class="leaf" for="h37" style="z-index:3"><div class="face "><p class="tag">Santa · Perú (1586–1617)</p><h4 class="t">Santa Rosa de Lima</h4><p class="prosa">Se llamaba Isabel, pero era tan linda de bebé que la llamaron Rosa. Vivió en Lima con su familia, ayudándolos con el trabajo de sus manos: cosía, bordaba y cultivaba flores para venderlas. En un rincón del jardín de su casa rezaba y cuidaba a los enfermos y a los pobres que llegaban. Fue la primera santa de América.</p><p class="virtud"><b>Virtud:</b> templanza y caridad. Trabajo humilde, oración y servicio.</p><div class="pg">73</div></div><div class="face back "><p class="tag">Próceres · Paraguay · 14 y 15 de mayo de 1811</p><h4 class="t">Pedro Juan Caballero y Fulgencio Yegros</h4><p class="prosa">En la noche del 14 de mayo de 1811, un grupo de patriotas se reunió en Asunción. El capitán Pedro Juan Caballero tomó el cuartel con sus soldados, sin derramar sangre, y le pidió al gobernador español que dejara el mando. Al amanecer del 15 de mayo, el Paraguay comenzó a gobernarse a sí mismo. Fulgencio Yegros, militar valiente y querido, fue luego el primer presidente de la Junta de Gobierno. Por eso celebramos la Independencia el 14 y el 15 de mayo.</p><p class="virtud"><b>Virtud:</b> prudencia y justicia. Buscan la libertad sin derramar sangre.</p><div class="pg">74</div></div></label>
-<label class="leaf" for="h38" style="z-index:2"><div class="face "><p class="tag">Prócer · Argentina (1770–1820)</p><h4 class="t">Manuel Belgrano</h4><p class="prosa">Fue abogado, economista y, cuando la patria lo necesitó, general, aunque no había estudiado para ser soldado. En 1811 llegó con un ejército hasta el Paraguay y fue vencido en Paraguarí y Tacuarí; pero su visita ayudó a que los paraguayos pensaran en su propia libertad. En 1812 creó la bandera celeste y blanca a orillas del río Paraná. Murió pobre, porque había dado todo lo que tenía a su país.</p><p class="virtud"><b>Virtud:</b> generosidad. Servir a la patria sin buscar nada para sí.</p><div class="pg">75</div></div><div class="face back"><div class="pg">76</div></div></label>
-<label class="leaf" for="h39" style="z-index:1"><div class="face"></div><div class="face back cover"><div class="etiqueta"><small>Colegio San Esteban</small></div></div></label>
+y no se toca.</p><p class="resp">(El viento)</p><div class="pg">62</div></div></label>
+<label class="leaf" for="h32" style="z-index:9"><div class="face sep"><div class="divisor"><h3>Leyendas</h3><p>De la Reconquista, de la evangelización y de nuestra tierra.</p><div class="orn">✎</div></div></div><div class="face back "><p class="tag">Reconquista · año 722</p><h4 class="t">Pelayo y la cueva de Covadonga</h4><p class="prosa">Cuando los moros ya dominaban casi toda España, un pequeño grupo de cristianos se refugió en las montañas de Asturias. Los guiaba Pelayo. Eran pocos y estaban cansados, pero no querían rendirse. Se escondieron en una cueva, en lo alto de un monte, donde rezaban a la Virgen.</p><div class="pg">64</div></div></label>
+<label class="leaf" for="h33" style="z-index:8"><div class="face "><p class="sigue">(sigue) Pelayo y la cueva de Covadonga</p><p class="prosa">Llegó un gran ejército a buscarlos. Cuenta la leyenda que las flechas y piedras que lanzaban contra la cueva se volvían en el aire y caían sobre los mismos atacantes, y que el monte se desmoronó sobre ellos. Los cristianos vencieron, y allí empezó la Reconquista, que duró casi ochocientos años. Hoy en esa cueva se venera a la Virgen de Covadonga.</p><p class="virtud"><b>Virtud:</b> fortaleza. Pocos y cansados, no se rinden y confían en Dios.</p><div class="pg">65</div></div><div class="face back "><p class="tag">Reconquista · leyenda</p><h4 class="t">Santiago en la batalla de Clavijo</h4><p class="prosa">Dice la leyenda que el rey Ramiro de Asturias se negó a pagar un tributo injusto a los moros. Hubo batalla, y la primera jornada fue muy dura para los cristianos. Esa noche, el rey soñó con el apóstol Santiago, que le prometió ayuda.</p><p class="prosa">Al día siguiente, en medio del combate, apareció un jinete en un caballo blanco, con una bandera blanca y una cruz roja. Los soldados gritaron "¡Santiago!" y recobraron el ánimo. Desde entonces, "¡Santiago y cierra, España!" fue el grito de los soldados españoles, y Santiago es el patrono de España.</p><div class="pg">66</div></div></label>
+<label class="leaf" for="h34" style="z-index:7"><div class="face "><p class="sigue">(sigue) Santiago en la batalla de Clavijo</p><p class="virtud"><b>Virtud:</b> justicia y fortaleza. El rey no acepta pagar lo injusto, aunque le cueste la batalla.</p><div class="pg">67</div></div><div class="face back "><p class="tag">Evangelización de América · Paraguay</p><h4 class="t">La Virgen de Caacupé</h4><p class="prosa">En los tiempos de las misiones vivía un indio guaraní llamado José, que tallaba madera. Un día, en el monte, se encontró con un grupo de enemigos que querían matarlo. José se escondió detrás de un árbol muy grande y le rezó a la Virgen: "Si me salvás, te haré una imagen con la madera de este mismo árbol".</p><div class="pg">68</div></div></label>
+<label class="leaf" for="h35" style="z-index:6"><div class="face "><p class="sigue">(sigue) La Virgen de Caacupé</p><p class="prosa">Los enemigos pasaron a su lado y no lo vieron. José cumplió su promesa y talló dos imágenes de la Virgen. Con el tiempo, una de ellas llegó a Caacupé, donde todos los 8 de diciembre miles de paraguayos caminan para visitarla. El nombre viene del guaraní <em>ka'aguy kupe</em>: "detrás del monte".</p><p class="virtud"><b>Virtud:</b> fidelidad a la palabra dada. José promete y cumple.</p><div class="pg">69</div></div><div class="face back "><p class="tag">Evangelización de América · Paraguay</p><h4 class="t">El corazón que habló</h4><p class="prosa">El padre Roque González, nacido en Asunción, fundó pueblos donde los guaraníes vivían juntos, aprendían la fe y trabajaban la tierra. En 1628, mientras colgaba una campana en la nueva misión de Caaró, unos hombres que no querían a los misioneros lo atacaron y lo mataron.</p><p class="prosa">Cuenta la tradición que, cuando quisieron quemar su cuerpo, el corazón no se quemó, y desde el fuego se oyó la voz del padre Roque: "Aunque me maten, no muero, porque mi alma va al cielo". Ese corazón se guarda hoy en Asunción, como un tesoro.</p><div class="pg">70</div></div></label>
+<label class="leaf" for="h36" style="z-index:5"><div class="face "><p class="sigue">(sigue) El corazón que habló</p><p class="virtud"><b>Virtud:</b> fortaleza. Da la vida por anunciar a Cristo.</p><div class="pg">71</div></div><div class="face back "><p class="tag">Leyenda guaraní</p><h4 class="t">Yarí y la yerba mate</h4><p class="prosa">Un anciano guaraní vivía en la selva con su hija Yarí. Una tarde llegó un viajero cansado y con hambre. Aunque eran pobres, padre e hija le dieron lo mejor que tenían: comida, agua y un lugar para dormir.</p><p class="prosa">El viajero era un enviado de Tupã. Para premiar su bondad, hizo nacer una planta nueva: la yerba mate. Le enseñó al anciano a preparar con sus hojas una bebida que da fuerza y compañía, y a Yarí la hizo dueña y cuidadora de la planta para siempre. Por eso, cuando compartimos el mate, compartimos también la hospitalidad.</p><div class="pg">72</div></div></label>
+<label class="leaf" for="h37" style="z-index:4"><div class="face "><p class="sigue">(sigue) Yarí y la yerba mate</p><p class="virtud"><b>Virtud:</b> generosidad. Dan lo mejor que tienen, aunque son pobres.</p><div class="pg">73</div></div><div class="face back sep"><div class="divisor"><h3>Vidas de santos y próceres</h3><p>Ejemplos de fe, coraje y amor a la patria.</p><div class="orn">✎</div></div></div></label>
+<label class="leaf" for="h38" style="z-index:3"><div class="face "><p class="tag">Santo · Paraguay (1576–1628)</p><h4 class="t">San Roque González de Santa Cruz</h4><p class="prosa">Nació en Asunción, hijo de una familia importante, pero eligió ser sacerdote jesuita. Aprendió muy bien el guaraní y recorrió ríos y selvas para fundar reducciones: pueblos donde los guaraníes vivían en paz, con escuela, iglesia, música y trabajo. Murió mártir en Caaró en 1628. Es el primer santo nacido en el Paraguay: lo canonizó el papa Juan Pablo II en Asunción, en 1988.</p><p class="virtud"><b>Virtud:</b> fortaleza y caridad.</p><div class="pg">75</div></div><div class="face back "><p class="tag">Santa · Perú (1586–1617)</p><h4 class="t">Santa Rosa de Lima</h4><p class="prosa">Se llamaba Isabel, pero era tan linda de bebé que la llamaron Rosa. Vivió en Lima con su familia, ayudándolos con el trabajo de sus manos: cosía, bordaba y cultivaba flores para venderlas. En un rincón del jardín de su casa rezaba y cuidaba a los enfermos y a los pobres que llegaban. Fue la primera santa de América.</p><p class="virtud"><b>Virtud:</b> templanza y caridad. Trabajo humilde, oración y servicio.</p><div class="pg">76</div></div></label>
+<label class="leaf" for="h39" style="z-index:2"><div class="face "><p class="tag">Próceres · Paraguay · 14 y 15 de mayo de 1811</p><h4 class="t">Pedro Juan Caballero y Fulgencio Yegros</h4><p class="prosa">En la noche del 14 de mayo de 1811, un grupo de patriotas se reunió en Asunción. El capitán Pedro Juan Caballero tomó el cuartel con sus soldados, sin derramar sangre, y le pidió al gobernador español que dejara el mando. Al amanecer del 15 de mayo, el Paraguay comenzó a gobernarse a sí mismo. Fulgencio Yegros, militar valiente y querido, fue luego el primer presidente de la Junta de Gobierno. Por eso celebramos la Independencia el 14 y el 15 de mayo.</p><p class="virtud"><b>Virtud:</b> prudencia y justicia. Buscan la libertad sin derramar sangre.</p><div class="pg">77</div></div><div class="face back "><p class="tag">Prócer · Argentina (1770–1820)</p><h4 class="t">Manuel Belgrano</h4><p class="prosa">Fue abogado, economista y, cuando la patria lo necesitó, general, aunque no había estudiado para ser soldado. En 1811 llegó con un ejército hasta el Paraguay y fue vencido en Paraguarí y Tacuarí; pero su visita ayudó a que los paraguayos pensaran en su propia libertad. En 1812 creó la bandera celeste y blanca a orillas del río Paraná. Murió pobre, porque había dado todo lo que tenía a su país.</p><p class="virtud"><b>Virtud:</b> generosidad. Servir a la patria sin buscar nada para sí.</p><div class="pg">78</div></div></label>
+<label class="leaf" for="h40" style="z-index:1"><div class="face"></div><div class="face back cover"><div class="etiqueta"><small>Colegio San Esteban</small></div></div></label>
 </div></div></div>
 <div class="nav"><button type="button" id="prev" aria-label="Página anterior">‹ Anterior</button><span id="pos"></span><button type="button" id="next" aria-label="Página siguiente">Siguiente ›</button></div>
 <script>
 (function(){
-  var N=40;
+  var N=41;
   function boxes(){return Array.prototype.slice.call(document.querySelectorAll('input.f'));}
   function cur(){var b=boxes(),i=0;while(i<b.length&&b[i].checked)i++;return i;}
   function show(){var c=cur();document.getElementById('pos').textContent=c===0?'Tapa':(c>=N?'Contratapa':'Hoja '+c+' de '+(N-1));}
