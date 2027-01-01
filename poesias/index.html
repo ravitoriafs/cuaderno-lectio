@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tesoro hispánico para niños</title>
+<title>Tesoro hispánico</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f6b4f">
+<link rel="icon" href="../icono.svg">
+<link rel="apple-touch-icon" href="../icono-192.png">
 <style>
 :root{--bg:#efe9dc;--ink:#2b2420;--soft:#6b5d52;}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1c1916;--ink:#efe7dc;--soft:#b9ab9c;}}
@@ -56,46 +60,46 @@ input.f{display:none}
 .nav{display:flex;justify-content:center;gap:14px;align-items:center;margin:10px 0 30px;font-family:system-ui,sans-serif}
 .nav button{font:inherit;font-size:1rem;border:1px solid #b9ad95;background:#fffdf7;color:#1f2f57;border-radius:999px;padding:6px 16px;cursor:pointer}
 .nav span{color:var(--soft);font-size:.85rem;min-width:7em;text-align:center}
-#h0:checked~.stage .book>label:nth-child(1){transform:rotateY(-180deg);z-index:1!important}
-#h1:checked~.stage .book>label:nth-child(2){transform:rotateY(-180deg);z-index:2!important}
-#h2:checked~.stage .book>label:nth-child(3){transform:rotateY(-180deg);z-index:3!important}
-#h3:checked~.stage .book>label:nth-child(4){transform:rotateY(-180deg);z-index:4!important}
-#h4:checked~.stage .book>label:nth-child(5){transform:rotateY(-180deg);z-index:5!important}
-#h5:checked~.stage .book>label:nth-child(6){transform:rotateY(-180deg);z-index:6!important}
-#h6:checked~.stage .book>label:nth-child(7){transform:rotateY(-180deg);z-index:7!important}
-#h7:checked~.stage .book>label:nth-child(8){transform:rotateY(-180deg);z-index:8!important}
-#h8:checked~.stage .book>label:nth-child(9){transform:rotateY(-180deg);z-index:9!important}
-#h9:checked~.stage .book>label:nth-child(10){transform:rotateY(-180deg);z-index:10!important}
-#h10:checked~.stage .book>label:nth-child(11){transform:rotateY(-180deg);z-index:11!important}
-#h11:checked~.stage .book>label:nth-child(12){transform:rotateY(-180deg);z-index:12!important}
-#h12:checked~.stage .book>label:nth-child(13){transform:rotateY(-180deg);z-index:13!important}
-#h13:checked~.stage .book>label:nth-child(14){transform:rotateY(-180deg);z-index:14!important}
-#h14:checked~.stage .book>label:nth-child(15){transform:rotateY(-180deg);z-index:15!important}
-#h15:checked~.stage .book>label:nth-child(16){transform:rotateY(-180deg);z-index:16!important}
-#h16:checked~.stage .book>label:nth-child(17){transform:rotateY(-180deg);z-index:17!important}
-#h17:checked~.stage .book>label:nth-child(18){transform:rotateY(-180deg);z-index:18!important}
-#h18:checked~.stage .book>label:nth-child(19){transform:rotateY(-180deg);z-index:19!important}
-#h19:checked~.stage .book>label:nth-child(20){transform:rotateY(-180deg);z-index:20!important}
-#h20:checked~.stage .book>label:nth-child(21){transform:rotateY(-180deg);z-index:21!important}
-#h21:checked~.stage .book>label:nth-child(22){transform:rotateY(-180deg);z-index:22!important}
-#h22:checked~.stage .book>label:nth-child(23){transform:rotateY(-180deg);z-index:23!important}
-#h23:checked~.stage .book>label:nth-child(24){transform:rotateY(-180deg);z-index:24!important}
-#h24:checked~.stage .book>label:nth-child(25){transform:rotateY(-180deg);z-index:25!important}
-#h25:checked~.stage .book>label:nth-child(26){transform:rotateY(-180deg);z-index:26!important}
-#h26:checked~.stage .book>label:nth-child(27){transform:rotateY(-180deg);z-index:27!important}
-#h27:checked~.stage .book>label:nth-child(28){transform:rotateY(-180deg);z-index:28!important}
-#h28:checked~.stage .book>label:nth-child(29){transform:rotateY(-180deg);z-index:29!important}
-#h29:checked~.stage .book>label:nth-child(30){transform:rotateY(-180deg);z-index:30!important}
-#h30:checked~.stage .book>label:nth-child(31){transform:rotateY(-180deg);z-index:31!important}
-#h31:checked~.stage .book>label:nth-child(32){transform:rotateY(-180deg);z-index:32!important}
-#h32:checked~.stage .book>label:nth-child(33){transform:rotateY(-180deg);z-index:33!important}
-#h33:checked~.stage .book>label:nth-child(34){transform:rotateY(-180deg);z-index:34!important}
-#h34:checked~.stage .book>label:nth-child(35){transform:rotateY(-180deg);z-index:35!important}
-#h35:checked~.stage .book>label:nth-child(36){transform:rotateY(-180deg);z-index:36!important}
-#h36:checked~.stage .book>label:nth-child(37){transform:rotateY(-180deg);z-index:37!important}
-#h37:checked~.stage .book>label:nth-child(38){transform:rotateY(-180deg);z-index:38!important}
-#h38:checked~.stage .book>label:nth-child(39){transform:rotateY(-180deg);z-index:39!important}
-#h39:checked~.stage .book>label:nth-child(40){transform:rotateY(-180deg);z-index:40!important}
+#h0:checked~.viewport .stage .book>label:nth-child(1){transform:rotateY(-180deg);z-index:1!important}
+#h1:checked~.viewport .stage .book>label:nth-child(2){transform:rotateY(-180deg);z-index:2!important}
+#h2:checked~.viewport .stage .book>label:nth-child(3){transform:rotateY(-180deg);z-index:3!important}
+#h3:checked~.viewport .stage .book>label:nth-child(4){transform:rotateY(-180deg);z-index:4!important}
+#h4:checked~.viewport .stage .book>label:nth-child(5){transform:rotateY(-180deg);z-index:5!important}
+#h5:checked~.viewport .stage .book>label:nth-child(6){transform:rotateY(-180deg);z-index:6!important}
+#h6:checked~.viewport .stage .book>label:nth-child(7){transform:rotateY(-180deg);z-index:7!important}
+#h7:checked~.viewport .stage .book>label:nth-child(8){transform:rotateY(-180deg);z-index:8!important}
+#h8:checked~.viewport .stage .book>label:nth-child(9){transform:rotateY(-180deg);z-index:9!important}
+#h9:checked~.viewport .stage .book>label:nth-child(10){transform:rotateY(-180deg);z-index:10!important}
+#h10:checked~.viewport .stage .book>label:nth-child(11){transform:rotateY(-180deg);z-index:11!important}
+#h11:checked~.viewport .stage .book>label:nth-child(12){transform:rotateY(-180deg);z-index:12!important}
+#h12:checked~.viewport .stage .book>label:nth-child(13){transform:rotateY(-180deg);z-index:13!important}
+#h13:checked~.viewport .stage .book>label:nth-child(14){transform:rotateY(-180deg);z-index:14!important}
+#h14:checked~.viewport .stage .book>label:nth-child(15){transform:rotateY(-180deg);z-index:15!important}
+#h15:checked~.viewport .stage .book>label:nth-child(16){transform:rotateY(-180deg);z-index:16!important}
+#h16:checked~.viewport .stage .book>label:nth-child(17){transform:rotateY(-180deg);z-index:17!important}
+#h17:checked~.viewport .stage .book>label:nth-child(18){transform:rotateY(-180deg);z-index:18!important}
+#h18:checked~.viewport .stage .book>label:nth-child(19){transform:rotateY(-180deg);z-index:19!important}
+#h19:checked~.viewport .stage .book>label:nth-child(20){transform:rotateY(-180deg);z-index:20!important}
+#h20:checked~.viewport .stage .book>label:nth-child(21){transform:rotateY(-180deg);z-index:21!important}
+#h21:checked~.viewport .stage .book>label:nth-child(22){transform:rotateY(-180deg);z-index:22!important}
+#h22:checked~.viewport .stage .book>label:nth-child(23){transform:rotateY(-180deg);z-index:23!important}
+#h23:checked~.viewport .stage .book>label:nth-child(24){transform:rotateY(-180deg);z-index:24!important}
+#h24:checked~.viewport .stage .book>label:nth-child(25){transform:rotateY(-180deg);z-index:25!important}
+#h25:checked~.viewport .stage .book>label:nth-child(26){transform:rotateY(-180deg);z-index:26!important}
+#h26:checked~.viewport .stage .book>label:nth-child(27){transform:rotateY(-180deg);z-index:27!important}
+#h27:checked~.viewport .stage .book>label:nth-child(28){transform:rotateY(-180deg);z-index:28!important}
+#h28:checked~.viewport .stage .book>label:nth-child(29){transform:rotateY(-180deg);z-index:29!important}
+#h29:checked~.viewport .stage .book>label:nth-child(30){transform:rotateY(-180deg);z-index:30!important}
+#h30:checked~.viewport .stage .book>label:nth-child(31){transform:rotateY(-180deg);z-index:31!important}
+#h31:checked~.viewport .stage .book>label:nth-child(32){transform:rotateY(-180deg);z-index:32!important}
+#h32:checked~.viewport .stage .book>label:nth-child(33){transform:rotateY(-180deg);z-index:33!important}
+#h33:checked~.viewport .stage .book>label:nth-child(34){transform:rotateY(-180deg);z-index:34!important}
+#h34:checked~.viewport .stage .book>label:nth-child(35){transform:rotateY(-180deg);z-index:35!important}
+#h35:checked~.viewport .stage .book>label:nth-child(36){transform:rotateY(-180deg);z-index:36!important}
+#h36:checked~.viewport .stage .book>label:nth-child(37){transform:rotateY(-180deg);z-index:37!important}
+#h37:checked~.viewport .stage .book>label:nth-child(38){transform:rotateY(-180deg);z-index:38!important}
+#h38:checked~.viewport .stage .book>label:nth-child(39){transform:rotateY(-180deg);z-index:39!important}
+#h39:checked~.viewport .stage .book>label:nth-child(40){transform:rotateY(-180deg);z-index:40!important}
 </style>
 <input class="f" type="checkbox" id="h0"><input class="f" type="checkbox" id="h1"><input class="f" type="checkbox" id="h2"><input class="f" type="checkbox" id="h3"><input class="f" type="checkbox" id="h4"><input class="f" type="checkbox" id="h5"><input class="f" type="checkbox" id="h6"><input class="f" type="checkbox" id="h7"><input class="f" type="checkbox" id="h8"><input class="f" type="checkbox" id="h9"><input class="f" type="checkbox" id="h10"><input class="f" type="checkbox" id="h11"><input class="f" type="checkbox" id="h12"><input class="f" type="checkbox" id="h13"><input class="f" type="checkbox" id="h14"><input class="f" type="checkbox" id="h15"><input class="f" type="checkbox" id="h16"><input class="f" type="checkbox" id="h17"><input class="f" type="checkbox" id="h18"><input class="f" type="checkbox" id="h19"><input class="f" type="checkbox" id="h20"><input class="f" type="checkbox" id="h21"><input class="f" type="checkbox" id="h22"><input class="f" type="checkbox" id="h23"><input class="f" type="checkbox" id="h24"><input class="f" type="checkbox" id="h25"><input class="f" type="checkbox" id="h26"><input class="f" type="checkbox" id="h27"><input class="f" type="checkbox" id="h28"><input class="f" type="checkbox" id="h29"><input class="f" type="checkbox" id="h30"><input class="f" type="checkbox" id="h31"><input class="f" type="checkbox" id="h32"><input class="f" type="checkbox" id="h33"><input class="f" type="checkbox" id="h34"><input class="f" type="checkbox" id="h35"><input class="f" type="checkbox" id="h36"><input class="f" type="checkbox" id="h37"><input class="f" type="checkbox" id="h38"><input class="f" type="checkbox" id="h39">
 <div class="viewport"><div class="stage"><div class="book">
@@ -513,6 +517,7 @@ y no se toca.</p><p class="resp">(El viento)</p><div class="pg">59</div></div><d
   document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
   boxes().forEach(function(x){x.addEventListener('change',show);});
   show();
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});}
 })();
 </script>
 </body>
