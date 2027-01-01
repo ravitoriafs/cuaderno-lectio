@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#2f6b4f"/>
+  <!-- libro abierto -->
+  <path d="M256 170 C210 140 140 136 92 150 L92 380 C140 366 210 370 256 400 Z" fill="#fff8e0"/>
+  <path d="M256 170 C302 140 372 136 420 150 L420 380 C372 366 302 370 256 400 Z" fill="#f3e7c4"/>
+  <path d="M256 170 L256 400" stroke="#c9b98c" stroke-width="6"/>
+  <g stroke="#b9ad95" stroke-width="7" stroke-linecap="round">
+    <line x1="126" y1="200" x2="224" y2="212"/><line x1="126" y1="236" x2="224" y2="248"/>
+    <line x1="126" y1="272" x2="224" y2="284"/><line x1="126" y1="308" x2="200" y2="318"/>
+    <line x1="288" y1="212" x2="386" y2="200"/><line x1="288" y1="248" x2="386" y2="236"/>
+  </g>
+  <!-- pluma -->
+  <path d="M430 60 C350 80 290 150 268 250 C300 220 330 205 360 200 C340 190 330 180 325 170 C360 165 385 150 400 130 C380 130 368 124 360 116 C395 105 420 85 430 60 Z" fill="#b23a3a"/>
+  <path d="M430 60 L272 262" stroke="#7a1f1f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M272 262 L258 300 L282 272 Z" fill="#1f2f57"/>
+</svg>
